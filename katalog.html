@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Araba kataloğu, karşılaştırma ve marka keşif sitesi">
+  <title>Araba Katalog | Katalog</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">🚗 Araba Katalog</a>
+
+    <nav class="main-nav" aria-label="Ana menü">
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links">
+        ☰ <span class="visually-hidden">Menüyü aç/kapat</span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="katalog.html" class="active" aria-current="page">Katalog</a></li>
+          <li><a href="karsilastir.html">Karşılaştır</a></li>
+          <li><a href="markalar.html">Marka Keşfet</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+      </ul>
+    </nav>
+
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Karanlık modu aç/kapat">🌙</button>
+  </header>
+
+  <main>
+    <section class="page-intro">
+      <h1>Araba Kataloğu</h1>
+      <p>Arabaları ara, filtrele ve favorilerine ekle.</p>
+    </section>
+
+    <section class="filters" aria-label="Arama ve filtreler">
+      <label for="search-input">Ara</label>
+      <input type="search" id="search-input" placeholder="Marka veya model yaz...">
+
+      <label for="fuel-filter">Yakıt</label>
+      <select id="fuel-filter">
+        <option value="all">Tümü</option>
+        <option value="Benzin">Benzin</option>
+        <option value="Dizel">Dizel</option>
+        <option value="Hibrit">Hibrit</option>
+        <option value="Elektrik">Elektrik</option>
+      </select>
+
+      <label for="body-filter">Kasa</label>
+      <select id="body-filter">
+        <option value="all">Tümü</option>
+        <option value="Sedan">Sedan</option>
+        <option value="Hatchback">Hatchback</option>
+        <option value="SUV">SUV</option>
+      </select>
+    </section>
+
+    <p id="status-message" class="status" aria-live="polite"></p>
+
+    <section id="car-list" class="car-grid" aria-label="Araba listesi">
+      <!-- Kartlar JavaScript ile data.json'dan oluşturulacak -->
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Araba Katalog &middot; CEN303 Web Mobil Programlama Final Projesi</p>
+  </footer>
+</body>
+</html>
