@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" role="img" aria-label="SUV araba çizimi">
+  <rect width="400" height="220" fill="#e9edf3"/>
+  <rect x="0" y="170" width="400" height="50" fill="#cfd6e0"/>
+  <path d="M45 148 L50 108 Q55 92 80 90 L130 88 L160 50 Q168 40 185 40 L300 40 Q318 40 325 55 L345 90 Q362 95 362 115 L362 148 Z" fill="#2a6f97"/>
+  <path d="M168 82 L190 52 L245 52 L245 82 Z M255 82 L255 52 L305 52 Q312 52 316 60 L330 82 Z" fill="#bfe3f5"/>
+  <circle cx="110" cy="152" r="28" fill="#222"/><circle cx="110" cy="152" r="12" fill="#aaa"/>
+  <circle cx="300" cy="152" r="28" fill="#222"/><circle cx="300" cy="152" r="12" fill="#aaa"/>
+</svg>
