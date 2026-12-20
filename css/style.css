@@ -123,10 +123,31 @@ h1, h2, h3 {
   margin-left: auto;           /* menüyü sağa yasla */
 }
 
+/* Mobil öncelikli: telefonda menü linkleri gizli bir açılır
+   liste olarak durur. Hamburger butonuna basınca JS "open"
+   sınıfını ekler ve liste görünür olur. */
 .nav-links {
   list-style: none;
   display: flex;
+  flex-direction: column;
   gap: 0.25rem;
+  position: absolute;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  padding: 0.75rem 1rem 1rem;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+}
+
+.nav-links.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
 }
 
 .nav-links a {
@@ -450,4 +471,88 @@ textarea {
   margin-top: 1rem;
   font-weight: 600;
   color: var(--color-success);
+}
+
+/* =========================================================
+   11. MEDYA SORGULARI (Duyarlı tasarım)
+   Kırılma noktaları:
+   - 0 - 767px    : Telefon  (yukarıdaki varsayılan stiller)
+   - 768px ve üstü : Tablet
+   - 1024px ve üstü: Masaüstü
+   ========================================================= */
+
+/* ---------- TABLET (768px ve üstü) ---------- */
+@media (min-width: 768px) {
+  /* Hamburger butonu gizlenir, menü yatay satır olur */
+  .menu-toggle {
+    display: none;
+  }
+
+  .nav-links {
+    position: static;
+    flex-direction: row;
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  main {
+    padding: 2rem 1.5rem 3rem;
+  }
+
+  .hero {
+    padding: 4rem 2rem;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  /* Özellik kutuları yan yana 3 sütun */
+  .features {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .site-header {
+    padding: 0 1.5rem;
+  }
+}
+
+/* ---------- MASAÜSTÜ (1024px ve üstü) ---------- */
+@media (min-width: 1024px) {
+  main {
+    padding: 2.5rem 2rem 4rem;
+  }
+
+  .hero {
+    padding: 5rem 3rem;
+  }
+
+  .hero h1 {
+    font-size: 2.75rem;
+  }
+
+  .hero p {
+    font-size: 1.15rem;
+  }
+
+  .page-intro h1 {
+    font-size: 2.2rem;
+  }
+
+  .site-header {
+    padding: 0 2rem;
+  }
+
+  .nav-links {
+    gap: 0.5rem;
+  }
+
+  .car-card img {
+    height: 190px;
+  }
 }
