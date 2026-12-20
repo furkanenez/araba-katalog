@@ -117,8 +117,8 @@ function renderSelectionPath() {
 
 function createPathItem(text, stepIndex, level) {
   const item = document.createElement("li");
-  // Girinti seviyesi CSS değişkeni ile verilir
-  item.style.setProperty("--level", level);
+  // Girinti seviyesi CSS sınıfı ile verilir (level-0 ... level-6)
+  item.className = "level-" + level;
 
   const button = document.createElement("button");
   button.type = "button";
