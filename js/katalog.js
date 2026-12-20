@@ -7,6 +7,9 @@ const DATA_URL = "data.json";
 
 const carList = document.getElementById("car-list");
 const statusMessage = document.getElementById("status-message");
+const searchInput = document.getElementById("search-input");
+const fuelFilter = document.getElementById("fuel-filter");
+const bodyFilter = document.getElementById("body-filter");
 
 // Tüm arabalar burada tutulur (arama/filtre bu listeden çalışacak)
 let allCars = [];
@@ -127,5 +130,32 @@ async function loadCars() {
     showError("Arabalar yüklenemedi. Lütfen sayfayı yenileyin veya daha sonra tekrar deneyin.");
   }
 }
+
+// ---------- Arama ve filtreleme ----------
+// Üç koşulun üçü de sağlanan arabalar listelenir:
+// 1) isim aramaya uyuyor  2) yakıt uyuyor  3) kasa uyuyor
+function applyFilters() {
+  // Türkçe karakterlerle doğru küçük harf: "İ" -> "i"
+  const searchText = searchInput.value.trim().toLocaleLowerCase("tr");
+  const selectedFuel = fuelFilter.value;
+  const selectedBody = bodyFilter.value;
+
+  const filteredCars = allCars.filter(function (car) {
+    const fullName = (car.brand + " " + car.model).toLocaleLowerCase("tr");
+    const matchesSearch = fullName.includes(searchText);
+    const matchesFuel = selectedFuel === "all" || car.fuel === selectedFuel;
+    const matchesBody = selectedBody === "all" || car.body === selectedBody;
+    return matchesSearch && matchesFuel && matchesBody;
+  });
+
+  renderCars(filteredCars);
+}
+
+// 3. olay: input -> her harf yazıldığında liste anında güncellenir
+searchInput.addEventListener("input", applyFilters);
+
+// 4. olay: change -> açılır listede seçim değişince filtre uygulanır
+fuelFilter.addEventListener("change", applyFilters);
+bodyFilter.addEventListener("change", applyFilters);
 
 loadCars();
