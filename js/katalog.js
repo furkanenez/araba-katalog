@@ -1,6 +1,8 @@
 // =========================================================
 // Araba Katalog - Katalog sayfası (katalog.html)
-// Burada: data.json'dan veri çekme, kartları dinamik oluşturma
+// Burada: data.json'dan veri çekme, adım adım seçim
+// (Marka -> Seri -> Kasa -> Motor -> Paket -> Yıl), arama
+// ve araç kartlarını dinamik oluşturma
 // =========================================================
 
 const DATA_URL = "data.json";
@@ -8,18 +10,33 @@ const DATA_URL = "data.json";
 const carList = document.getElementById("car-list");
 const statusMessage = document.getElementById("status-message");
 const searchInput = document.getElementById("search-input");
-const fuelFilter = document.getElementById("fuel-filter");
-const bodyFilter = document.getElementById("body-filter");
+const stepTitle = document.getElementById("step-title");
+const stepOptions = document.getElementById("step-options");
+const selectionPath = document.getElementById("selection-path");
 
-// Tüm arabalar burada tutulur (arama/filtre bu listeden çalışacak)
+// Seçim adımları sırayla. "key" -> data.json'daki alan adı.
+// Yıl adımı isteğe bağlı: seçilmezse tüm yıllar gösterilir.
+const STEPS = [
+  { key: "brand", label: "Marka", title: "Marka seç" },
+  { key: "series", label: "Seri", title: "Seri seç" },
+  { key: "body", label: "Kasa", title: "Kasa tipi seç" },
+  { key: "engine", label: "Motor", title: "Motor seç" },
+  { key: "trim", label: "Paket", title: "Paket seç" },
+  { key: "year", label: "Yıl", title: "Model yılı seç (seçmezsen tüm yıllar gösterilir)" },
+];
+
+// Tüm araçlar ve kullanıcının yaptığı seçimler
 let allCars = [];
+let selections = {}; // ör. { brand: "Fiat", series: "Egea", body: "Sedan" }
 
-// Fiyatı Türk lirası biçiminde yazar: 1150000 -> "₺1.150.000"
-const priceFormatter = new Intl.NumberFormat("tr-TR", {
-  style: "currency",
-  currency: "TRY",
-  maximumFractionDigits: 0,
-});
+// Kasa tipine göre kart görseli
+const BODY_IMAGES = {
+  Sedan: "sedan",
+  Hatchback: "hatchback",
+  Cross: "hatchback",
+  Stepway: "hatchback",
+  SUV: "suv",
+};
 
 // ---------- Durum mesajları (yükleniyor / hata) ----------
 function showLoading() {
@@ -31,7 +48,7 @@ function showLoading() {
   spinner.setAttribute("aria-hidden", "true");
 
   const text = document.createElement("span");
-  text.textContent = "Arabalar yükleniyor...";
+  text.textContent = "Araçlar yükleniyor...";
 
   statusMessage.append(spinner, text);
 }
@@ -41,21 +58,174 @@ function showError(message) {
   statusMessage.textContent = message;
 }
 
-function clearStatus() {
-  statusMessage.classList.remove("error");
-  statusMessage.textContent = "";
+// ---------- Yardımcı fonksiyonlar ----------
+// Kaç adım seçildi? Yıl hariç ilk boş adıma kadar sayar.
+function getCurrentStepIndex() {
+  let index = 0;
+  while (index < STEPS.length - 1 && selections[STEPS[index].key] !== undefined) {
+    index++;
+  }
+  return index;
 }
 
-// ---------- Tek bir araba kartı oluşturma ----------
-// Güvenlik: tüm metinler textContent ile yazılır, innerHTML kullanılmaz.
+// Şu ana kadarki seçimlere uyan araçlar
+function getMatchingCars() {
+  return allCars.filter(function (car) {
+    return STEPS.every(function (step) {
+      const selected = selections[step.key];
+      return selected === undefined || car[step.key] === selected;
+    });
+  });
+}
+
+// Türkçe karakterlerle doğru küçük harf: "İ" -> "i"
+function normalizeText(text) {
+  return String(text).trim().toLocaleLowerCase("tr");
+}
+
+// Bir alanın farklı değerlerini ve her birinin kaç araçta geçtiğini döndürür
+function countValues(cars, key) {
+  const counts = new Map();
+  cars.forEach(function (car) {
+    counts.set(car[key], (counts.get(car[key]) || 0) + 1);
+  });
+  const values = Array.from(counts.keys());
+  if (key === "year") {
+    values.sort(function (a, b) { return b - a; }); // yeni yıl önce
+  } else {
+    values.sort(function (a, b) { return String(a).localeCompare(String(b), "tr"); });
+  }
+  return values.map(function (value) {
+    return { value: value, count: counts.get(value) };
+  });
+}
+
+// ---------- Seçim yolu (sol panel, sahibinden tarzı) ----------
+function renderSelectionPath() {
+  selectionPath.replaceChildren();
+
+  // En üstte "Tüm Araçlar": tıklayınca tüm seçimler sıfırlanır
+  selectionPath.appendChild(createPathItem("Tüm Araçlar", -1, 0));
+
+  STEPS.forEach(function (step, index) {
+    const value = selections[step.key];
+    if (value !== undefined) {
+      selectionPath.appendChild(createPathItem(value, index, index + 1));
+    }
+  });
+}
+
+function createPathItem(text, stepIndex, level) {
+  const item = document.createElement("li");
+  // Girinti seviyesi CSS değişkeni ile verilir
+  item.style.setProperty("--level", level);
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "path-btn";
+  button.textContent = String(text);
+  button.dataset.stepIndex = stepIndex;
+  item.appendChild(button);
+  return item;
+}
+
+// Seçim yolunda bir öğeye tıklanınca o adımdan sonraki seçimleri siler
+function goBackToStep(stepIndex) {
+  STEPS.forEach(function (step, index) {
+    if (index > stepIndex) {
+      delete selections[step.key];
+    }
+  });
+  searchInput.value = "";
+  renderAll();
+}
+
+// ---------- Adım seçenekleri (butonlar) ----------
+function renderStepOptions(matchingCars) {
+  const stepIndex = getCurrentStepIndex();
+  const step = STEPS[stepIndex];
+  const searchText = normalizeText(searchInput.value);
+
+  stepTitle.textContent = (stepIndex + 1) + ". " + step.title;
+  stepOptions.replaceChildren();
+
+  // Yıl adımında ekstra "Tüm yıllar" butonu
+  if (step.key === "year") {
+    stepOptions.appendChild(
+      createOptionButton("Tüm yıllar", matchingCarsIgnoringYear().length, "", selections.year === undefined)
+    );
+  }
+
+  const carsForOptions = step.key === "year" ? matchingCarsIgnoringYear() : matchingCars;
+
+  countValues(carsForOptions, step.key)
+    .filter(function (option) {
+      return normalizeText(option.value).includes(searchText);
+    })
+    .forEach(function (option) {
+      const isActive = selections[step.key] === option.value;
+      stepOptions.appendChild(createOptionButton(option.value, option.count, option.value, isActive));
+    });
+}
+
+// Yıl seçilmişken diğer yıl seçeneklerini de gösterebilmek için
+function matchingCarsIgnoringYear() {
+  const selectedYear = selections.year;
+  delete selections.year;
+  const cars = getMatchingCars();
+  if (selectedYear !== undefined) {
+    selections.year = selectedYear;
+  }
+  return cars;
+}
+
+function createOptionButton(text, count, value, isActive) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "option-btn";
+  if (isActive) {
+    button.classList.add("active");
+  }
+  button.dataset.value = String(value);
+
+  const label = document.createElement("span");
+  label.textContent = String(text);
+
+  const badge = document.createElement("span");
+  badge.className = "option-count";
+  badge.textContent = "(" + count + ")";
+
+  button.append(label, badge);
+  return button;
+}
+
+// Bir seçenek butonuna tıklanınca seçimi kaydet ve sonraki adıma geç
+function selectOption(rawValue) {
+  const step = STEPS[getCurrentStepIndex()];
+
+  if (step.key === "year") {
+    if (rawValue === "") {
+      delete selections.year; // "Tüm yıllar"
+    } else {
+      selections.year = Number(rawValue);
+    }
+  } else {
+    selections[step.key] = rawValue;
+  }
+
+  searchInput.value = "";
+  renderAll();
+}
+
+// ---------- Araç kartları ----------
+// Güvenlik: tüm metinler textContent ile yazılır.
 function createCarCard(car) {
   const card = document.createElement("article");
   card.className = "car-card";
 
-  // Görsel: kasa tipine göre (sedan.svg, hatchback.svg, suv.svg)
   const image = document.createElement("img");
-  image.src = "img/" + car.body.toLowerCase() + ".svg";
-  image.alt = car.brand + " " + car.model + " için " + car.body + " kasa çizimi";
+  image.src = "img/" + (BODY_IMAGES[car.body] || "sedan") + ".svg";
+  image.alt = car.brand + " " + car.series + " " + car.body + " kasa çizimi";
   image.loading = "lazy";
 
   // Favori butonu (4. gün localStorage ile çalışır hâle gelecek)
@@ -63,57 +233,97 @@ function createCarCard(car) {
   favButton.type = "button";
   favButton.className = "fav-btn";
   favButton.dataset.id = car.id;
-  favButton.setAttribute("aria-label", car.brand + " " + car.model + " favorilere ekle");
+  favButton.setAttribute("aria-label", car.brand + " " + car.series + " " + car.trim + " favorilere ekle");
   favButton.textContent = "🤍";
 
   const body = document.createElement("div");
   body.className = "car-card-body";
 
   const title = document.createElement("h3");
-  title.textContent = car.brand + " " + car.model;
+  title.textContent = car.brand + " " + car.series;
 
-  const year = document.createElement("p");
-  year.textContent = car.year + " · " + car.body;
+  const subtitle = document.createElement("p");
+  subtitle.className = "car-trim";
+  subtitle.textContent = car.body + " · " + car.trim + " · " + car.year;
 
-  // Özellik etiketleri
   const specs = document.createElement("ul");
   specs.className = "car-specs";
-  const specTexts = [
+  [
     car.fuel,
     car.horsepower + " HP",
     car.transmission,
     car.consumption + " " + car.consumptionUnit,
-  ];
-  specTexts.forEach(function (text) {
+  ].forEach(function (text) {
     const item = document.createElement("li");
     item.textContent = text;
     specs.appendChild(item);
   });
 
-  const price = document.createElement("p");
-  price.className = "car-price";
-  price.textContent = priceFormatter.format(car.price);
+  const engine = document.createElement("p");
+  engine.className = "car-engine";
+  engine.textContent = "Motor: " + car.engine;
 
-  body.append(title, year, specs, price);
+  body.append(title, subtitle, specs, engine);
   card.append(image, favButton, body);
   return card;
 }
 
-// ---------- Listeyi ekrana basma ----------
-function renderCars(cars) {
-  carList.replaceChildren(); // eski kartları temizle
+function renderCars(matchingCars) {
+  const searchText = normalizeText(searchInput.value);
 
-  if (cars.length === 0) {
-    statusMessage.classList.remove("error");
-    statusMessage.textContent = "Aramana uygun araba bulunamadı.";
+  // Arama kutusu kartları da süzer (marka, seri, kasa, motor, paket, yıl)
+  const visibleCars = matchingCars.filter(function (car) {
+    const fullText = normalizeText(
+      [car.brand, car.series, car.body, car.engine, car.trim, car.year].join(" ")
+    );
+    return fullText.includes(searchText);
+  });
+
+  carList.replaceChildren();
+  statusMessage.classList.remove("error");
+
+  if (visibleCars.length === 0) {
+    statusMessage.textContent = "Aramana uygun araç bulunamadı.";
     return;
   }
 
-  clearStatus();
-  cars.forEach(function (car) {
+  statusMessage.textContent = visibleCars.length + " araç bulundu.";
+  visibleCars.forEach(function (car) {
     carList.appendChild(createCarCard(car));
   });
 }
+
+// ---------- Hepsini yeniden çiz ----------
+function renderAll() {
+  const matchingCars = getMatchingCars();
+  renderSelectionPath();
+  renderStepOptions(matchingCars);
+  renderCars(matchingCars);
+}
+
+// ---------- Olaylar ----------
+// click: seçenek butonuna tıklanınca (olay delegasyonu: tek dinleyici)
+stepOptions.addEventListener("click", function (event) {
+  const button = event.target.closest(".option-btn");
+  if (button) {
+    selectOption(button.dataset.value);
+  }
+});
+
+// click: seçim yolundaki bir öğeye tıklanınca o adıma geri dön
+selectionPath.addEventListener("click", function (event) {
+  const button = event.target.closest(".path-btn");
+  if (button) {
+    goBackToStep(Number(button.dataset.stepIndex));
+  }
+});
+
+// input: arama kutusuna her harf yazıldığında seçenekler ve kartlar süzülür
+searchInput.addEventListener("input", function () {
+  const matchingCars = getMatchingCars();
+  renderStepOptions(matchingCars);
+  renderCars(matchingCars);
+});
 
 // ---------- Veriyi çekme: fetch + async/await ----------
 async function loadCars() {
@@ -124,38 +334,11 @@ async function loadCars() {
       throw new Error("Sunucu hatası: " + response.status);
     }
     allCars = await response.json();
-    renderCars(allCars);
+    renderAll();
   } catch (error) {
     console.error(error);
-    showError("Arabalar yüklenemedi. Lütfen sayfayı yenileyin veya daha sonra tekrar deneyin.");
+    showError("Araç verileri yüklenemedi. Lütfen sayfayı yenileyin veya daha sonra tekrar deneyin.");
   }
 }
-
-// ---------- Arama ve filtreleme ----------
-// Üç koşulun üçü de sağlanan arabalar listelenir:
-// 1) isim aramaya uyuyor  2) yakıt uyuyor  3) kasa uyuyor
-function applyFilters() {
-  // Türkçe karakterlerle doğru küçük harf: "İ" -> "i"
-  const searchText = searchInput.value.trim().toLocaleLowerCase("tr");
-  const selectedFuel = fuelFilter.value;
-  const selectedBody = bodyFilter.value;
-
-  const filteredCars = allCars.filter(function (car) {
-    const fullName = (car.brand + " " + car.model).toLocaleLowerCase("tr");
-    const matchesSearch = fullName.includes(searchText);
-    const matchesFuel = selectedFuel === "all" || car.fuel === selectedFuel;
-    const matchesBody = selectedBody === "all" || car.body === selectedBody;
-    return matchesSearch && matchesFuel && matchesBody;
-  });
-
-  renderCars(filteredCars);
-}
-
-// 3. olay: input -> her harf yazıldığında liste anında güncellenir
-searchInput.addEventListener("input", applyFilters);
-
-// 4. olay: change -> açılır listede seçim değişince filtre uygulanır
-fuelFilter.addEventListener("change", applyFilters);
-bodyFilter.addEventListener("change", applyFilters);
 
 loadCars();

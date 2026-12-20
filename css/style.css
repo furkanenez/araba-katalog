@@ -349,11 +349,16 @@ textarea {
   padding: 0.15rem 0.6rem;
 }
 
-.car-price {
+.car-trim {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.car-engine {
   margin-top: auto;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--color-primary);
+  padding-top: 0.5rem;
+  font-weight: 600;
+  border-top: 1px solid var(--color-border);
 }
 
 .fav-btn {
@@ -375,6 +380,106 @@ textarea {
   box-shadow: var(--shadow);
   padding: 1rem;
   border-left: 4px solid var(--color-accent);
+}
+
+/* ---------- 7b. KATALOG: ADIM ADIM SEÇİM ---------- */
+/* Telefonda tek sütun; masaüstünde solda seçim paneli + sağda içerik */
+.catalog-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.selection-panel,
+.step,
+.search-box {
+  background-color: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem 1.25rem;
+}
+
+.selection-panel h2,
+.step h2 {
+  font-size: 1.05rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Seçim yolu: her seviye biraz daha içeriden başlar */
+.selection-path {
+  list-style: none;
+}
+
+.selection-path li {
+  padding-left: calc(var(--level, 0) * 0.9rem);
+}
+
+.path-btn {
+  border: none;
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  font-weight: 600;
+  padding: 0.2rem 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.selection-path li:last-child .path-btn {
+  color: var(--color-text);
+}
+
+.catalog-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.search-box label {
+  font-weight: 600;
+}
+
+.search-box input {
+  flex: 1;
+}
+
+.step-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.option-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.option-btn.active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.option-count {
+  font-weight: 400;
+  opacity: 0.7;
+  font-size: 0.85em;
 }
 
 /* ---------- 8. DURUM MESAJLARI (yükleniyor / hata) ---------- */
@@ -555,6 +660,15 @@ textarea {
   .car-card img {
     height: 190px;
   }
+
+  .catalog-layout {
+    grid-template-columns: 260px 1fr;
+  }
+
+  .selection-panel {
+    position: sticky;
+    top: calc(var(--header-height) + 1rem);
+  }
 }
 
 /* =========================================================
@@ -576,6 +690,7 @@ body,
 .feature,
 .model-card,
 .fav-btn,
+.option-btn,
 input,
 select,
 textarea {
@@ -626,6 +741,20 @@ textarea {
 
 .fav-btn:hover {
   transform: scale(1.15);
+}
+
+.option-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.option-btn.active:hover {
+  background-color: var(--color-primary-dark);
+  color: #ffffff;
+}
+
+.path-btn:hover {
+  text-decoration: underline;
 }
 
 /* ---------- :focus (klavyeyle Tab ile gelince) ---------- */

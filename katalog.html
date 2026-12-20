@@ -32,36 +32,37 @@
   <main>
     <section class="page-intro">
       <h1>Araba Kataloğu</h1>
-      <p>Arabaları ara, filtrele ve favorilerine ekle.</p>
+      <p>Marka, seri, kasa, motor ve paket seçerek adım adım daralt. Yıl seçmezsen tüm yıllar listelenir.</p>
     </section>
 
-    <section class="filters" aria-label="Arama ve filtreler">
-      <label for="search-input">Ara</label>
-      <input type="search" id="search-input" placeholder="Marka veya model yaz...">
+    <div class="catalog-layout">
+      <aside class="selection-panel" aria-label="Seçimlerin">
+        <h2>Seçimin</h2>
+        <ol id="selection-path" class="selection-path">
+          <!-- Seçim yolu JavaScript ile oluşturulacak -->
+        </ol>
+      </aside>
 
-      <label for="fuel-filter">Yakıt</label>
-      <select id="fuel-filter">
-        <option value="all">Tümü</option>
-        <option value="Benzin">Benzin</option>
-        <option value="Dizel">Dizel</option>
-        <option value="Hibrit">Hibrit</option>
-        <option value="Elektrik">Elektrik</option>
-      </select>
+      <div class="catalog-main">
+        <div class="search-box">
+          <label for="search-input">Ara</label>
+          <input type="search" id="search-input" placeholder="Seçenekler ve araçlar içinde ara...">
+        </div>
 
-      <label for="body-filter">Kasa</label>
-      <select id="body-filter">
-        <option value="all">Tümü</option>
-        <option value="Sedan">Sedan</option>
-        <option value="Hatchback">Hatchback</option>
-        <option value="SUV">SUV</option>
-      </select>
-    </section>
+        <section class="step" aria-labelledby="step-title">
+          <h2 id="step-title">Marka seç</h2>
+          <div id="step-options" class="step-options">
+            <!-- Seçenek butonları JavaScript ile oluşturulacak -->
+          </div>
+        </section>
 
-    <p id="status-message" class="status" aria-live="polite"></p>
+        <p id="status-message" class="status" aria-live="polite"></p>
 
-    <section id="car-list" class="car-grid" aria-label="Araba listesi">
-      <!-- Kartlar JavaScript ile data.json'dan oluşturulacak -->
-    </section>
+        <section id="car-list" class="car-grid" aria-label="Araç listesi">
+          <!-- Araç kartları JavaScript ile data.json'dan oluşturulacak -->
+        </section>
+      </div>
+    </div>
   </main>
 
   <footer class="site-footer">
