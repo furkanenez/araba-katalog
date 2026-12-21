@@ -86,8 +86,8 @@ function updateFavoriteButton(button, car) {
 }
 
 // ---------- Marka rozeti / logosu ----------
-// Logo dosyası tanımlıysa logo, değilse kısaltmalı rozet (ör. "RE") gösterilir.
-// İkisi de CSS'te aynı boyuttadır.
+// Logo dosyası tanımlıysa logo, değilse kısaltmalı rozet (ör. "TG") gösterilir.
+// Logo yüklenemezse "error" olayı ile yerine rozet konur. İkisi de aynı boyuttadır.
 function createBrandBadge(brandName) {
   const brand = brands.find(function (item) {
     return item.name === brandName;
@@ -97,10 +97,18 @@ function createBrandBadge(brandName) {
     const logo = document.createElement("img");
     logo.className = "brand-badge brand-logo";
     logo.src = brand.logo;
-    logo.alt = ""; // marka adı zaten yanında yazılı, ekran okuyucu iki kez okumasın
+    logo.alt = brandName + " logosu";
+    logo.addEventListener("error", function () {
+      logo.replaceWith(createLetterBadge(brandName, brand));
+    });
     return logo;
   }
 
+  return createLetterBadge(brandName, brand);
+}
+
+// Harf rozeti: logosu olmayan markalar için kısaltma (ör. Togg -> "TG")
+function createLetterBadge(brandName, brand) {
   const badge = document.createElement("span");
   badge.className = "brand-badge";
   badge.setAttribute("aria-hidden", "true");

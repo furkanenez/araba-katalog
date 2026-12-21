@@ -700,15 +700,17 @@ textarea {
 }
 
 /* ---------- 7c. MARKA ROZETİ / LOGOSU ---------- */
-/* Rozet ve logo her yerde aynı ölçüde: 32x32 kare */
+/* Rozet ve logo her yerde aynı ölçüde: 36x24 alan + iç boşluk */
 .brand-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
+  box-sizing: content-box;     /* iç boşluk logonun alanından yemesin */
+  width: 36px;
+  height: 24px;
+  padding: 3px;
+  border-radius: 6px;
   border: 1px solid var(--color-border);
   background-color: var(--color-surface);
   color: var(--color-text);
@@ -719,18 +721,20 @@ textarea {
 
 /* Ana sayfadaki model kutularında büyük rozet (tüm kutularda aynı ölçü) */
 .brand-badge-lg {
-  width: 56px;
+  width: 84px;
   height: 56px;
+  padding: 8px 12px;
   margin-bottom: 0.5rem;
   border-radius: 14px;
   font-size: 1rem;
   background-color: var(--color-bg);
 }
 
-/* Logo dosyası kullanılırsa kutuya oranını bozmadan sığar */
+/* Logo oranı bozulmadan kutuya sığar. Zemin iki temada da beyazdır:
+   koyu renkli logolar karanlık modda kaybolmasın. */
 .brand-logo {
   object-fit: contain;
-  padding: 3px;
+  background-color: #ffffff;
 }
 
 .car-title {
