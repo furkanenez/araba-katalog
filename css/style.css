@@ -8,13 +8,15 @@
 /* ---------- 1. CSS DEĞİŞKENLERİ (:root) ---------- */
 :root {
   /* Renkler - açık tema */
-  --color-bg: #f5f6f8;
+  --color-bg: #f3f5f8;
   --color-surface: #ffffff;
-  --color-text: #1f2430;
+  --color-text: #1b2333;
   --color-text-muted: #5b6475;
-  --color-primary: #d62828;        /* yarış kırmızısı */
-  --color-primary-dark: #a61e1e;
-  --color-accent: #f77f00;
+  --color-primary: #0b4ea2;        /* otomotiv mavisi */
+  --color-primary-dark: #083a7a;
+  --color-accent: #e4002b;         /* vurgu kırmızısı (kampanya şeridi vb.) */
+  --color-navy: #0a1f44;           /* duyuru şeridi */
+  --color-image-bg: #f7f9fb;       /* araba görsellerinin zemini */
   --color-border: #e2e5eb;
   --color-success: #2a9d8f;
   --color-error: #c1121f;
@@ -24,10 +26,10 @@
   --shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
   --shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.15);
   --max-width: 1200px;
-  --header-height: 64px;
+  --header-height: 72px;
 
   /* Yazı tipi */
-  --font-main: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-main: "Barlow", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
 
   /* Geçiş süresi */
   --transition: 0.25s ease;
@@ -41,6 +43,9 @@ body.dark {
   --color-text: #e8eaf0;
   --color-text-muted: #9aa3b5;
   --color-border: #2c3340;
+  --color-primary: #3d7bd9;
+  --color-primary-dark: #2a62b8;
+  --color-image-bg: #232a36;
   --shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
   --shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.6);
 }
@@ -112,11 +117,47 @@ h1, h2, h3 {
   box-shadow: var(--shadow);
 }
 
+/* Logo: iki renkli kelime işareti ("Araba" + "Katalog") */
 .logo {
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   color: var(--color-text);
   white-space: nowrap;
+}
+
+.logo span {
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+/* ---------- 3b. DUYURU ŞERİDİ (kayan yazı) ---------- */
+.top-bar {
+  overflow: hidden;
+  background-color: var(--color-navy);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.top-bar-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.top-bar-track p {
+  padding: 0.45rem 2rem;
+  white-space: nowrap;
+}
+
+.top-bar strong {
+  display: inline-block;
+  margin-right: 0.4rem;
+  padding: 0 0.4rem;
+  border-radius: 3px;
+  background-color: var(--color-accent);
+  font-weight: 700;
 }
 
 .main-nav {
@@ -150,17 +191,32 @@ h1, h2, h3 {
   transform: translateY(0);
 }
 
+/* Menü linkleri: küçük, büyük harfli, aralıklı yazı */
 .nav-links a {
-  display: block;
-  padding: 0.5rem 0.85rem;
-  border-radius: 8px;
+  position: relative;
+  display: inline-block;       /* alt çizgi sadece yazı kadar olsun */
+  padding: 0.6rem 0.85rem;
   color: var(--color-text);
-  font-weight: 500;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
+/* Aktif sayfanın altında mavi çizgi */
 .nav-links a.active {
+  color: var(--color-primary);
+}
+
+.nav-links a.active::after {
+  content: "";
+  position: absolute;
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: 0.2rem;
+  height: 3px;
+  border-radius: 2px;
   background-color: var(--color-primary);
-  color: #ffffff;
 }
 
 .menu-toggle,
@@ -189,13 +245,31 @@ h1, h2, h3 {
 .btn {
   display: inline-block;
   padding: 0.75rem 1.5rem;
-  border: none;
-  border-radius: var(--radius);
+  border: 2px solid transparent;
+  border-radius: 6px;
   background-color: var(--color-primary);
   color: #ffffff;
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   cursor: pointer;
+}
+
+/* Mavi zemin üstünde içi boş beyaz çerçeveli buton */
+.btn-outline {
+  background-color: transparent;
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+/* Sayfa genişliğini sınırlayan iç kutu */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding-left: 1rem;          /* sadece yanlar: üst/alt boşluğu bölüm kendisi verir */
+  padding-right: 1rem;
 }
 
 .page-intro {
@@ -212,41 +286,191 @@ h1, h2, h3 {
 }
 
 /* ---------- 6. ANA SAYFA ---------- */
-.hero {
-  text-align: center;
-  padding: 3rem 1rem;
-  margin-bottom: 2rem;
-  border-radius: var(--radius);
-  color: #ffffff;
-  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+/* Ana sayfada içerik tam genişlikte başlar, iç kutular .container ile sınırlanır */
+main.home {
+  max-width: none;
+  padding: 0 0 3rem;
 }
 
-.hero h1 {
-  font-size: 1.8rem;
+/* --- Slayt gösterisi (mavi karşılama alanı) --- */
+.hero-slider {
+  position: relative;
+  overflow: hidden;
+  color: #ffffff;
+  background: linear-gradient(115deg, #0d5bbf 0%, var(--color-primary) 45%, #062a5e 100%);
+}
+
+.slide {
+  display: none;                 /* sadece aktif slayt görünür */
+  position: relative;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 5rem 3.5rem 3.5rem;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 1rem;
+}
+
+.slide.is-active {
+  display: grid;
+  animation: slideIn 0.6s ease both;
+}
+
+.slide-text h1,
+.slide-text h2 {
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.1;
   margin-bottom: 0.75rem;
 }
 
-.hero p {
-  max-width: 600px;
-  margin: 0 auto 1.5rem;
+.slide-highlight {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.slide-text p {
+  max-width: 460px;
+  margin-bottom: 1.25rem;
   opacity: 0.95;
 }
 
-.hero .btn {
-  background-color: #ffffff;
-  color: var(--color-primary);
+.slide-car {
+  width: 100%;
+  max-width: 460px;
+  justify-self: center;
 }
 
-.features h2 {
-  margin-bottom: 1rem;
+/* Sol üst köşedeki çapraz kırmızı şerit */
+.slide-ribbon {
+  position: absolute;
+  top: 1.6rem;
+  left: -3.2rem;
+  width: 13rem;
+  padding: 0.35rem 0;
+  transform: rotate(-35deg);
+  background-color: var(--color-accent);
+  text-align: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+/* Önceki / sonraki okları */
+.slider-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.slider-arrow.prev {
+  left: 0.5rem;
+}
+
+.slider-arrow.next {
+  right: 0.5rem;
+}
+
+/* Alttaki noktalar */
+.slider-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.9rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.slider-dot {
+  width: 12px;
+  height: 12px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.slider-dot.active {
+  background-color: #ffffff;
+}
+
+/* --- Popüler modeller sırası --- */
+.model-range {
+  padding-top: 2.5rem;
+  padding-bottom: 1rem;
+}
+
+.section-title {
+  font-size: 1.7rem;
+  font-weight: 500;
+  margin-bottom: 1.25rem;
+}
+
+/* Telefonda yatay kaydırılan sıra (scroll-snap), büyük ekranda ızgara */
+.range-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 72%;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 0.75rem;
+  list-style: none;
+}
+
+.range-item {
+  scroll-snap-align: start;
+}
+
+.range-item a {
+  display: block;
+  height: 100%;
+  padding: 1rem 1rem 1.25rem;
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow);
+  color: var(--color-text);
   text-align: center;
 }
 
-/* Özellik kutuları: CSS Grid */
+.range-item img {
+  width: 100%;
+  aspect-ratio: 405 / 190;
+  object-fit: contain;
+  margin-bottom: 0.5rem;
+}
+
+.range-item h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.range-item p {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+/* --- Özellik kutuları --- */
 .features {
   display: grid;
   grid-template-columns: 1fr;  /* telefonda tek sütun */
   gap: 1rem;
+  padding-top: 2rem;
 }
 
 .features h2 {
@@ -299,7 +523,9 @@ textarea {
 .car-card img {
   width: 100%;
   height: 170px;
-  object-fit: cover;
+  padding: 1rem 1rem 0.5rem;
+  object-fit: contain;
+  background-color: var(--color-image-bg);
 }
 
 .car-card-body {
@@ -645,12 +871,28 @@ textarea {
     padding: 2rem 1.5rem 3rem;
   }
 
-  .hero {
-    padding: 4rem 2rem;
+  main.home {
+    padding: 0 0 3rem;
   }
 
-  .hero h1 {
-    font-size: 2.2rem;
+  /* Slayt: yazı solda, araba sağda */
+  .slide {
+    grid-template-columns: 1fr 1fr;
+    padding: 4rem 4.5rem 4rem;
+  }
+
+  .slide-text h1,
+  .slide-text h2 {
+    font-size: 2.6rem;
+  }
+
+  .range-track {
+    grid-auto-columns: 40%;
+  }
+
+  .container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
   }
 
   /* Özellik kutuları yan yana 3 sütun */
@@ -669,16 +911,34 @@ textarea {
     padding: 2.5rem 2rem 4rem;
   }
 
-  .hero {
-    padding: 5rem 3rem;
+  main.home {
+    padding: 0 0 4rem;
   }
 
-  .hero h1 {
-    font-size: 2.75rem;
+  .slide {
+    grid-template-columns: 1.1fr 1fr;
+    padding: 4.5rem 5rem 4.5rem;
   }
 
-  .hero p {
-    font-size: 1.15rem;
+  .slide-text h1,
+  .slide-text h2 {
+    font-size: 3.2rem;
+  }
+
+  .slide-highlight {
+    font-size: 1.9rem;
+  }
+
+  /* Büyük ekranda modeller 4 sütunlu ızgara olur */
+  .range-track {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, 1fr);
+    overflow-x: visible;
+  }
+
+  .container {
+    padding-left: 2rem;
+    padding-right: 2rem;
   }
 
   .page-intro h1 {
@@ -725,6 +985,9 @@ body,
 .car-card,
 .feature,
 .model-card,
+.range-item a,
+.slider-arrow,
+.slider-dot,
 .fav-btn,
 .option-btn,
 .toggle-btn,
@@ -742,13 +1005,7 @@ textarea {
 
 /* ---------- :hover (fare üzerine gelince) ---------- */
 .nav-links a:hover {
-  background-color: var(--color-bg);
   color: var(--color-primary);
-}
-
-.nav-links a.active:hover {
-  background-color: var(--color-primary-dark);
-  color: #ffffff;
 }
 
 .btn:hover {
@@ -756,10 +1013,17 @@ textarea {
   transform: translateY(-2px);
 }
 
-.hero .btn:hover {
+.btn-outline:hover {
   background-color: #ffffff;
   color: var(--color-primary-dark);
-  box-shadow: var(--shadow-hover);
+}
+
+.slider-arrow:hover {
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+.slider-dot:hover {
+  background-color: rgba(255, 255, 255, 0.6);
 }
 
 .menu-toggle:hover,
@@ -771,7 +1035,8 @@ textarea {
 /* Kart üzerine gelince hafifçe yukarı kalkar ve gölgesi büyür */
 .car-card:hover,
 .feature:hover,
-.model-card:hover {
+.model-card:hover,
+.range-item a:hover {
   transform: translateY(-6px);
   box-shadow: var(--shadow-hover);
 }
@@ -842,8 +1107,27 @@ textarea:focus {
 .car-card,
 .model-card,
 .feature,
-.hero {
+.range-item {
   animation: fadeInUp 0.5s ease both;
+}
+
+/* 3) Slayt değişince araba sağdan kayarak gelir */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* 4) Duyuru şeridi sürekli sola kayar (içerik iki kez yazılı, -%50 = tam tur) */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 /* 2) Yükleniyor göstergesi: dönen halka (API beklerken) */
