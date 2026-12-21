@@ -1,5 +1,10 @@
-Bu klasöre markaların resmi logo dosyalarını koyabilirsin (ör. renault.svg veya renault.png).
-Sonra data.json içindeki "brands" listesinde ilgili markanın "logo" alanına dosya yolunu yaz:
-  { "name": "Renault", "shortName": "RE", "logo": "img/logos/renault.svg" }
-Logo yoksa (logo: null) marka rozeti (ör. "RE") gösterilir. İkisi de aynı boyutta görünür.
-Logoları markaların resmi basın/medya sayfalarından al ve README'de kaynağını belirt.
+Bu klasördeki logolar (16 marka) yalnızca markayı tanıtmak için kullanılır.
+Logolar ilgili markaların tescilli ticari markasıdır.
+
+Kaynak: https://github.com/filippofilip95/car-logos-dataset (logos/optimized)
+İndirme tarihi: 22.12.2026
+Değişiklik: boş kenarlar kırpıldı ve görseller küçültüldü.
+
+Hangi markanın hangi dosyayı kullandığı data.json içindeki "brands" listesinde yazar:
+  { "name": "Renault", "shortName": "RE", "logo": "img/logos/renault.png" }
+Logosu olmayan markada (logo: null, ör. Togg) harf rozeti gösterilir.
