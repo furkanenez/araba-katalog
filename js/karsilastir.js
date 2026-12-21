@@ -16,7 +16,6 @@ const COMPARE_STORAGE_KEY = "araba-katalog-karsilastirma";
 
 // Tablodaki satırlar. "better": hangi değerin daha iyi sayılacağı
 const COMPARE_ROWS = [
-  { label: "Marka / Seri", getText: function (car) { return car.brand + " " + car.series; } },
   { label: "Kasa", getText: function (car) { return car.body; } },
   { label: "Motor", getText: function (car) { return car.engine; } },
   { label: "Paket", getText: function (car) { return car.trim; } },
@@ -246,12 +245,12 @@ function buildComparisonTable(carA, carB) {
   table.className = "compare-table";
 
   const caption = document.createElement("caption");
-  caption.textContent = "Teknik özellik karşılaştırması (daha iyi değerler yeşil)";
+  caption.textContent = "Teknik özellik karşılaştırması (önde olan değer vurgulu)";
   table.appendChild(caption);
 
   const thead = document.createElement("thead");
   const headRow = document.createElement("tr");
-  ["Özellik", "1. Araç", "2. Araç"].forEach(function (title) {
+  ["Özellik", carA.brand + " " + carA.series, carB.brand + " " + carB.series].forEach(function (title) {
     const th = createCell("th", title);
     th.scope = "col";
     headRow.appendChild(th);
