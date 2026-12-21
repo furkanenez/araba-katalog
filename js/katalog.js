@@ -34,7 +34,7 @@ let allCars = [];
 let brands = [];
 
 // Çok sayıda kart sayfayı yavaşlatmasın diye bir seferde en fazla bu kadar kart çizilir
-const MAX_VISIBLE_CARDS = 60;
+const MAX_VISIBLE_CARDS = 24;
 let selections = {}; // ör. { brand: "Fiat", series: "Egea", body: "Sedan" }
 
 // ---------- Favoriler (localStorage) ----------
@@ -85,20 +85,35 @@ function updateFavoriteButton(button, car) {
   button.setAttribute("aria-label", favorite ? carName + " favorilerden çıkar" : carName + " favorilere ekle");
 }
 
-// Kasa tipine göre kart görseli
-const BODY_IMAGES = {
+// Kasa tipine göre araba çiziminin şekli (img/cars/<şekil>-<renk>.svg)
+const BODY_SHAPES = {
   "Sedan": "sedan",
   "Liftback": "sedan",
-  "Station Wagon": "sedan",
+  "Station Wagon": "wagon",
   "Hatchback": "hatchback",
   "Cross": "hatchback",
   "Stepway": "hatchback",
-  "MPV": "hatchback",
   "SUV": "suv",
   "Elektrikli Crossover": "suv",
-  "Combi": "minivan",
-  "Panelvan": "minivan",
+  "MPV": "van",
+  "Combi": "van",
+  "Panelvan": "van",
 };
+
+const CAR_COLORS = ["kirmizi", "mavi", "gumus", "sari", "lacivert", "beyaz"];
+const COLOR_NAMES = {
+  kirmizi: "kırmızı", mavi: "mavi", gumus: "gümüş",
+  sari: "sarı", lacivert: "lacivert", beyaz: "beyaz",
+};
+
+// Aynı seri hep aynı renkte görünsün diye renk, seri adından hesaplanır
+function getColorForSeries(seriesName) {
+  let total = 0;
+  for (const letter of seriesName) {
+    total += letter.charCodeAt(0);
+  }
+  return CAR_COLORS[total % CAR_COLORS.length];
+}
 
 // ---------- Marka rozeti / logosu ----------
 // Logo dosyası tanımlıysa logo, değilse kısaltmalı rozet (ör. "RE") gösterilir.
@@ -313,9 +328,11 @@ function createCarCard(car) {
   const card = document.createElement("article");
   card.className = "car-card";
 
+  const shape = BODY_SHAPES[car.body] || "sedan";
+  const color = getColorForSeries(car.brand + car.series);
   const image = document.createElement("img");
-  image.src = "img/" + (BODY_IMAGES[car.body] || "sedan") + ".svg";
-  image.alt = car.brand + " " + car.series + " " + car.body + " kasa çizimi";
+  image.src = "img/cars/" + shape + "-" + color + ".svg";
+  image.alt = car.brand + " " + car.series + " " + car.body + " için " + COLOR_NAMES[color] + " temsilî araba çizimi";
   image.loading = "lazy";
 
   // Favori butonu: durumu localStorage'daki listeye göre
@@ -454,6 +471,30 @@ searchInput.addEventListener("input", function () {
   renderCars(matchingCars);
 });
 
+// ---------- Adresten ön seçim ----------
+// Ana sayfadaki model kutuları katalog.html?marka=Renault&seri=Megane adresine gider.
+// Sadece veride gerçekten bulunan marka/seri kabul edilir.
+function applyUrlSelections() {
+  const params = new URLSearchParams(window.location.search);
+  const brand = params.get("marka");
+  const series = params.get("seri");
+
+  const brandExists = allCars.some(function (car) {
+    return car.brand === brand;
+  });
+  if (!brandExists) {
+    return;
+  }
+  selections.brand = brand;
+
+  const seriesExists = allCars.some(function (car) {
+    return car.brand === brand && car.series === series;
+  });
+  if (seriesExists) {
+    selections.series = series;
+  }
+}
+
 // ---------- Veriyi çekme: fetch + async/await ----------
 async function loadCars() {
   showLoading();
@@ -465,6 +506,7 @@ async function loadCars() {
     const data = await response.json();
     allCars = data.vehicles;
     brands = data.brands;
+    applyUrlSelections();
     renderAll();
   } catch (error) {
     console.error(error);
