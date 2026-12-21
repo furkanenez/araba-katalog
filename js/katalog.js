@@ -85,36 +85,6 @@ function updateFavoriteButton(button, car) {
   button.setAttribute("aria-label", favorite ? carName + " favorilerden çıkar" : carName + " favorilere ekle");
 }
 
-// Kasa tipine göre araba çiziminin şekli (img/cars/<şekil>-<renk>.svg)
-const BODY_SHAPES = {
-  "Sedan": "sedan",
-  "Liftback": "sedan",
-  "Station Wagon": "wagon",
-  "Hatchback": "hatchback",
-  "Cross": "hatchback",
-  "Stepway": "hatchback",
-  "SUV": "suv",
-  "Elektrikli Crossover": "suv",
-  "MPV": "van",
-  "Combi": "van",
-  "Panelvan": "van",
-};
-
-const CAR_COLORS = ["kirmizi", "mavi", "gumus", "sari", "lacivert", "beyaz"];
-const COLOR_NAMES = {
-  kirmizi: "kırmızı", mavi: "mavi", gumus: "gümüş",
-  sari: "sarı", lacivert: "lacivert", beyaz: "beyaz",
-};
-
-// Aynı seri hep aynı renkte görünsün diye renk, seri adından hesaplanır
-function getColorForSeries(seriesName) {
-  let total = 0;
-  for (const letter of seriesName) {
-    total += letter.charCodeAt(0);
-  }
-  return CAR_COLORS[total % CAR_COLORS.length];
-}
-
 // ---------- Marka rozeti / logosu ----------
 // Logo dosyası tanımlıysa logo, değilse kısaltmalı rozet (ör. "RE") gösterilir.
 // İkisi de CSS'te aynı boyuttadır.
@@ -328,13 +298,6 @@ function createCarCard(car) {
   const card = document.createElement("article");
   card.className = "car-card";
 
-  const shape = BODY_SHAPES[car.body] || "sedan";
-  const color = getColorForSeries(car.brand + car.series);
-  const image = document.createElement("img");
-  image.src = "img/cars/" + shape + "-" + color + ".svg";
-  image.alt = car.brand + " " + car.series + " " + car.body + " için " + COLOR_NAMES[color] + " temsilî araba çizimi";
-  image.loading = "lazy";
-
   // Favori butonu: durumu localStorage'daki listeye göre
   const favButton = document.createElement("button");
   favButton.type = "button";
@@ -373,7 +336,7 @@ function createCarCard(car) {
   engine.textContent = "Motor: " + car.engine;
 
   body.append(title, subtitle, specs, engine);
-  card.append(image, favButton, body);
+  card.append(favButton, body);
   return card;
 }
 
