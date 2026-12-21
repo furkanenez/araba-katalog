@@ -29,8 +29,12 @@ const STEPS = [
   { key: "year", label: "Yıl", title: "Model yılı seç (seçmezsen tüm yıllar gösterilir)" },
 ];
 
-// Tüm araçlar ve kullanıcının yaptığı seçimler
+// Tüm araçlar, markalar ve kullanıcının yaptığı seçimler
 let allCars = [];
+let brands = [];
+
+// Çok sayıda kart sayfayı yavaşlatmasın diye bir seferde en fazla bu kadar kart çizilir
+const MAX_VISIBLE_CARDS = 60;
 let selections = {}; // ör. { brand: "Fiat", series: "Egea", body: "Sedan" }
 
 // ---------- Favoriler (localStorage) ----------
@@ -83,12 +87,41 @@ function updateFavoriteButton(button, car) {
 
 // Kasa tipine göre kart görseli
 const BODY_IMAGES = {
-  Sedan: "sedan",
-  Hatchback: "hatchback",
-  Cross: "hatchback",
-  Stepway: "hatchback",
-  SUV: "suv",
+  "Sedan": "sedan",
+  "Liftback": "sedan",
+  "Station Wagon": "sedan",
+  "Hatchback": "hatchback",
+  "Cross": "hatchback",
+  "Stepway": "hatchback",
+  "MPV": "hatchback",
+  "SUV": "suv",
+  "Elektrikli Crossover": "suv",
+  "Combi": "minivan",
+  "Panelvan": "minivan",
 };
+
+// ---------- Marka rozeti / logosu ----------
+// Logo dosyası tanımlıysa logo, değilse kısaltmalı rozet (ör. "RE") gösterilir.
+// İkisi de CSS'te aynı boyuttadır.
+function createBrandBadge(brandName) {
+  const brand = brands.find(function (item) {
+    return item.name === brandName;
+  });
+
+  if (brand && brand.logo) {
+    const logo = document.createElement("img");
+    logo.className = "brand-badge brand-logo";
+    logo.src = brand.logo;
+    logo.alt = ""; // marka adı zaten yanında yazılı, ekran okuyucu iki kez okumasın
+    return logo;
+  }
+
+  const badge = document.createElement("span");
+  badge.className = "brand-badge";
+  badge.setAttribute("aria-hidden", "true");
+  badge.textContent = brand ? brand.shortName : String(brandName).slice(0, 2).toUpperCase();
+  return badge;
+}
 
 // ---------- Durum mesajları (yükleniyor / hata) ----------
 function showLoading() {
@@ -216,7 +249,7 @@ function renderStepOptions(matchingCars) {
     })
     .forEach(function (option) {
       const isActive = selections[step.key] === option.value;
-      stepOptions.appendChild(createOptionButton(option.value, option.count, option.value, isActive));
+      stepOptions.appendChild(createOptionButton(option.value, option.count, option.value, isActive, step.key));
     });
 }
 
@@ -231,7 +264,7 @@ function matchingCarsIgnoringYear() {
   return cars;
 }
 
-function createOptionButton(text, count, value, isActive) {
+function createOptionButton(text, count, value, isActive, stepKey) {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "option-btn";
@@ -246,6 +279,11 @@ function createOptionButton(text, count, value, isActive) {
   const badge = document.createElement("span");
   badge.className = "option-count";
   badge.textContent = "(" + count + ")";
+
+  // Marka adımında seçeneğin başına marka rozeti/logosu eklenir
+  if (stepKey === "brand") {
+    button.appendChild(createBrandBadge(text));
+  }
 
   button.append(label, badge);
   return button;
@@ -291,7 +329,10 @@ function createCarCard(car) {
   body.className = "car-card-body";
 
   const title = document.createElement("h3");
-  title.textContent = car.brand + " " + car.series;
+  title.className = "car-title";
+  const titleText = document.createElement("span");
+  titleText.textContent = car.brand + " " + car.series;
+  title.append(createBrandBadge(car.brand), titleText);
 
   const subtitle = document.createElement("p");
   subtitle.className = "car-trim";
@@ -342,8 +383,14 @@ function renderCars(matchingCars) {
     return;
   }
 
-  statusMessage.textContent = visibleCars.length + " araç bulundu.";
-  visibleCars.forEach(function (car) {
+  if (visibleCars.length > MAX_VISIBLE_CARDS) {
+    statusMessage.textContent = visibleCars.length + " araç bulundu. İlk " + MAX_VISIBLE_CARDS +
+      " tanesi gösteriliyor; seçim yaparak veya arayarak listeyi daralt.";
+  } else {
+    statusMessage.textContent = visibleCars.length + " araç bulundu.";
+  }
+
+  visibleCars.slice(0, MAX_VISIBLE_CARDS).forEach(function (car) {
     carList.appendChild(createCarCard(car));
   });
 }
@@ -415,7 +462,9 @@ async function loadCars() {
     if (!response.ok) {
       throw new Error("Sunucu hatası: " + response.status);
     }
-    allCars = await response.json();
+    const data = await response.json();
+    allCars = data.vehicles;
+    brands = data.brands;
     renderAll();
   } catch (error) {
     console.error(error);
