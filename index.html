@@ -7,18 +7,18 @@
   <title>Araba Katalog | Ana Sayfa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
   <script src="js/slider.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <a href="index.html" class="logo" aria-label="Araba Katalog ana sayfa">Araba<span>Katalog</span></a>
+    <a href="index.html" class="logo" aria-label="Araba Katalog ana sayfa">Araba Katalog</a>
 
     <nav class="main-nav" aria-label="Ana menü">
       <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links">
-        ☰ <span class="visually-hidden">Menüyü aç/kapat</span>
+        Menü
       </button>
       <ul class="nav-links" id="nav-links">
           <li><a href="index.html" class="active" aria-current="page">Ana Sayfa</a></li>
@@ -29,65 +29,54 @@
       </ul>
     </nav>
 
-    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Karanlık modu aç/kapat">🌙</button>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Karanlık temaya geç">Koyu</button>
   </header>
 
   <main class="home">
     <section class="hero-slider" id="hero-slider" aria-roledescription="carousel" aria-label="Öne çıkanlar">
+      <img class="hero-light" src="img/far-imzasi.svg" width="1400" height="230" alt="Karanlıkta yanan, keskin hatlı iki LED far">
+
       <article class="slide is-active" aria-roledescription="slide" aria-label="1 / 3">
+        <h1>Işıklar açık, seçim senin</h1>
         <div class="slide-text">
-          <p class="slide-eyebrow">Katalog</p>
-          <h1>Aradığın araç birkaç adımda</h1>
-          <p class="slide-highlight">17 marka · 67 seri · 2.000+ paket</p>
-          <p>Marka, seri, kasa, motor ve paket seçerek daralt; yıl seçmezsen tüm yıllar listelenir.</p>
-          <a href="katalog.html" class="btn btn-light">Kataloğa git</a>
-        </div>
-        <div class="slide-visual">
-          <img src="img/hero-katalog.svg" alt="Hız göstergesi ve adım adım seçim kutularından oluşan çizim">
+          <p>17 marka, 67 seri ve 2.000'den fazla paket. Marka, seri, kasa ve motor seç, aradığın araç önüne gelsin.</p>
+          <a href="katalog.html" class="btn">Kataloğu aç</a>
         </div>
       </article>
 
       <article class="slide" aria-roledescription="slide" aria-label="2 / 3">
+        <h2>İki aracı yan yana koy</h2>
         <div class="slide-text">
-          <p class="slide-eyebrow">Karşılaştır</p>
-          <h2>İki aracı yan yana koy</h2>
-          <p class="slide-highlight">Beygir · tüketim · vites</p>
-          <p>Seçtiğin iki paketin teknik özelliklerini tek tabloda gör, hangisinin önde olduğu vurgulansın.</p>
-          <a href="karsilastir.html" class="btn btn-light">Karşılaştır</a>
-        </div>
-        <div class="slide-visual">
-          <img src="img/hero-karsilastir.svg" alt="İki aracın özelliklerini çubuklarla yan yana gösteren karşılaştırma çizimi">
+          <p>Güç, tüketim ve vites tek tabloda. Hangi aracın önde olduğunu bir bakışta gör.</p>
+          <a href="karsilastir.html" class="btn">Karşılaştır</a>
         </div>
       </article>
 
       <article class="slide" aria-roledescription="slide" aria-label="3 / 3">
+        <h2>Elektrikliye geçiş</h2>
         <div class="slide-text">
-          <p class="slide-eyebrow">Elektrikli</p>
-          <h2>Elektrikliye geçiş</h2>
-          <p class="slide-highlight">Togg T10X · T10F</p>
-          <p>Elektrikli modellerin menzil paketlerini ve güç seçeneklerini incele.</p>
-          <a href="katalog.html?marka=Togg" class="btn btn-light">Elektrikli modeller</a>
-        </div>
-        <div class="slide-visual">
-          <img src="img/hero-elektrik.svg" alt="Şarj kablosuna bağlı, şarj olan batarya çizimi">
+          <p>Togg T10X ve T10F'nin menzil paketlerini ve güç seçeneklerini incele.</p>
+          <a href="katalog.html?marka=Togg" class="btn">Elektrikli modeller</a>
         </div>
       </article>
 
-      <button type="button" class="slider-arrow prev" id="slider-prev" aria-label="Önceki slayt">&#8249;</button>
-      <button type="button" class="slider-arrow next" id="slider-next" aria-label="Sonraki slayt">&#8250;</button>
-      <div class="slider-dots" id="slider-dots">
-        <!-- Noktalar JavaScript ile oluşturulacak -->
+      <div class="slider-controls">
+        <div class="slider-dots" id="slider-dots">
+          <!-- Işık çubukları JavaScript ile oluşturulacak -->
+        </div>
+        <button type="button" class="slider-arrow" id="slider-prev" aria-label="Önceki slayt">&#8249;</button>
+        <button type="button" class="slider-arrow" id="slider-next" aria-label="Sonraki slayt">&#8250;</button>
       </div>
     </section>
 
-    <section class="model-range container" aria-labelledby="range-title">
-      <h2 class="section-title" id="range-title">Popüler modelleri keşfet</h2>
+    <section class="model-range" aria-labelledby="range-title">
+      <h2 class="section-title" id="range-title">Popüler modeller</h2>
       <ul class="range-track">
           <li class="range-item">
             <a href="katalog.html?marka=Renault&amp;seri=Megane">
               <img class="brand-badge brand-badge-lg brand-logo" src="img/logos/renault.png" alt="Renault logosu">
               <h3>Renault Megane</h3>
-              <p>Sedan · Hatchback · Elektrikli Crossover</p>
+              <p>Sedan, Hatchback, Elektrikli Crossover</p>
               <p class="range-count">119 paket</p>
             </a>
           </li>
@@ -95,7 +84,7 @@
             <a href="katalog.html?marka=Fiat&amp;seri=Egea">
               <img class="brand-badge brand-badge-lg brand-logo" src="img/logos/fiat.png" alt="Fiat logosu">
               <h3>Fiat Egea</h3>
-              <p>Sedan · Hatchback · Station Wagon · Cross</p>
+              <p>Sedan, Hatchback, Station Wagon, Cross</p>
               <p class="range-count">186 paket</p>
             </a>
           </li>
@@ -103,7 +92,7 @@
             <a href="katalog.html?marka=Toyota&amp;seri=Corolla">
               <img class="brand-badge brand-badge-lg brand-logo" src="img/logos/toyota.png" alt="Toyota logosu">
               <h3>Toyota Corolla</h3>
-              <p>Sedan · Hatchback</p>
+              <p>Sedan, Hatchback</p>
               <p class="range-count">85 paket</p>
             </a>
           </li>
@@ -143,32 +132,36 @@
             <a href="katalog.html?marka=Ford&amp;seri=Focus">
               <img class="brand-badge brand-badge-lg brand-logo" src="img/logos/ford.png" alt="Ford logosu">
               <h3>Ford Focus</h3>
-              <p>Sedan · Hatchback</p>
+              <p>Sedan, Hatchback</p>
               <p class="range-count">78 paket</p>
             </a>
           </li>
       </ul>
     </section>
 
-    <section class="features container">
+    <section class="features">
       <h2 class="section-title">Neler yapabilirsin?</h2>
       <article class="feature">
-        <h3>Katalog</h3>
+        <h3><a href="katalog.html">Katalog</a></h3>
         <p>Marka, seri, kasa, motor ve paket adımlarıyla aradığın aracı daralt, istersen yıl seç.</p>
       </article>
       <article class="feature">
-        <h3>Karşılaştır</h3>
+        <h3><a href="karsilastir.html">Karşılaştır</a></h3>
         <p>İki aracı seç, teknik özelliklerini yan yana gör.</p>
       </article>
       <article class="feature">
-        <h3>Marka Keşfet</h3>
+        <h3><a href="markalar.html">Marka Keşfet</a></h3>
         <p>Bir marka seç, tüm modellerini canlı olarak listele.</p>
       </article>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 Araba Katalog &middot; CEN303 Web Mobil Programlama Final Projesi</p>
+    <div class="footer-inner">
+      <p class="footer-name">Araba Katalog</p>
+      <p>Teknik değerler temsilidir, resmi veri değildir.</p>
+      <p>&copy; 2026 CEN303 Web Mobil Programlama Final Projesi</p>
+    </div>
   </footer>
 </body>
 </html>

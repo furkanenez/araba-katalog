@@ -1,6 +1,6 @@
 // =========================================================
 // Araba Katalog - Ana sayfa slayt gösterisi (index.html)
-// Kütüphane kullanılmadan: oklar, noktalar, klavye ve
+// Kütüphane kullanılmadan: oklar, ışık çubukları, klavye ve
 // otomatik geçiş. Görünüm classList ile değiştirilir.
 // =========================================================
 
@@ -17,7 +17,7 @@ let autoplayTimer = null;
 // Hareket azaltma tercihi açık kullanıcılar için otomatik geçiş yapılmaz
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Her slayt için bir nokta butonu oluştur (createElement)
+// Her slayt için bir ışık çubuğu butonu oluştur (createElement)
 slides.forEach(function (slide, index) {
   const dot = document.createElement("button");
   dot.type = "button";
@@ -70,7 +70,7 @@ nextButton.addEventListener("click", function () {
   showSlide(currentSlideIndex + 1);
 });
 
-// click: noktalar (olay delegasyonu)
+// click: ışık çubukları (olay delegasyonu)
 dotsContainer.addEventListener("click", function (event) {
   const dot = event.target.closest(".slider-dot");
   if (dot) {
