@@ -29,6 +29,54 @@ const STEPS = [
 let allCars = [];
 let selections = {}; // ör. { brand: "Fiat", series: "Egea", body: "Sedan" }
 
+// ---------- Favoriler (localStorage) ----------
+// Favori araçların id'leri bir dizi olarak saklanır: [3, 17, 42]
+const FAVORITES_STORAGE_KEY = "araba-katalog-favoriler";
+let favoriteIds = loadFavorites();
+
+function loadFavorites() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(FAVORITES_STORAGE_KEY));
+    return Array.isArray(saved) ? saved : [];
+  } catch (error) {
+    return []; // kayıt yoksa veya bozuksa boş liste
+  }
+}
+
+function saveFavorites() {
+  try {
+    localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(favoriteIds));
+  } catch (error) {
+    // Kaydedilemezse favoriler sadece bu oturumda kalır
+  }
+}
+
+function isFavorite(carId) {
+  return favoriteIds.includes(carId);
+}
+
+// Favoriye ekler veya çıkarır, sonra kaydeder
+function toggleFavorite(carId) {
+  if (isFavorite(carId)) {
+    favoriteIds = favoriteIds.filter(function (id) {
+      return id !== carId;
+    });
+  } else {
+    favoriteIds.push(carId);
+  }
+  saveFavorites();
+}
+
+// Kalp butonunun görünümünü favori durumuna göre ayarlar (classList)
+function updateFavoriteButton(button, car) {
+  const favorite = isFavorite(car.id);
+  const carName = car.brand + " " + car.series + " " + car.trim + " " + car.year;
+  button.classList.toggle("is-favorite", favorite);
+  button.textContent = favorite ? "❤️" : "🤍";
+  button.setAttribute("aria-pressed", String(favorite));
+  button.setAttribute("aria-label", favorite ? carName + " favorilerden çıkar" : carName + " favorilere ekle");
+}
+
 // Kasa tipine göre kart görseli
 const BODY_IMAGES = {
   Sedan: "sedan",
@@ -228,13 +276,12 @@ function createCarCard(car) {
   image.alt = car.brand + " " + car.series + " " + car.body + " kasa çizimi";
   image.loading = "lazy";
 
-  // Favori butonu (4. gün localStorage ile çalışır hâle gelecek)
+  // Favori butonu: durumu localStorage'daki listeye göre
   const favButton = document.createElement("button");
   favButton.type = "button";
   favButton.className = "fav-btn";
   favButton.dataset.id = car.id;
-  favButton.setAttribute("aria-label", car.brand + " " + car.series + " " + car.trim + " favorilere ekle");
-  favButton.textContent = "🤍";
+  updateFavoriteButton(favButton, car);
 
   const body = document.createElement("div");
   body.className = "car-card-body";
@@ -316,6 +363,20 @@ selectionPath.addEventListener("click", function (event) {
   if (button) {
     goBackToStep(Number(button.dataset.stepIndex));
   }
+});
+
+// click: karttaki kalp butonuna basınca favoriye ekle/çıkar
+carList.addEventListener("click", function (event) {
+  const button = event.target.closest(".fav-btn");
+  if (!button) {
+    return;
+  }
+  const carId = Number(button.dataset.id);
+  const car = allCars.find(function (item) {
+    return item.id === carId;
+  });
+  toggleFavorite(carId);
+  updateFavoriteButton(button, car);
 });
 
 // input: arama kutusuna her harf yazıldığında seçenekler ve kartlar süzülür
