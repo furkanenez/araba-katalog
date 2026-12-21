@@ -13,13 +13,6 @@
   <script src="js/slider.js" defer></script>
 </head>
 <body>
-  <aside class="top-bar" aria-label="Duyurular">
-    <div class="top-bar-track">
-      <p><strong>YENİ</strong> 17 marka, 67 seri ve 2.000'den fazla paket kataloğda &nbsp;·&nbsp; Favorilerini kaydet, sonra karşılaştır &nbsp;·&nbsp; Karanlık mod tüm sayfalarda</p>
-      <p aria-hidden="true"><strong>YENİ</strong> 17 marka, 67 seri ve 2.000'den fazla paket kataloğda &nbsp;·&nbsp; Favorilerini kaydet, sonra karşılaştır &nbsp;·&nbsp; Karanlık mod tüm sayfalarda</p>
-    </div>
-  </aside>
-
   <header class="site-header">
     <a href="index.html" class="logo" aria-label="Araba Katalog ana sayfa">Araba<span>Katalog</span></a>
 
@@ -42,36 +35,42 @@
   <main class="home">
     <section class="hero-slider" id="hero-slider" aria-roledescription="carousel" aria-label="Öne çıkanlar">
       <article class="slide is-active" aria-roledescription="slide" aria-label="1 / 3">
-        <p class="slide-ribbon">Yeni katalog</p>
         <div class="slide-text">
+          <p class="slide-eyebrow">Katalog</p>
           <h1>Aradığın araç birkaç adımda</h1>
-          <p class="slide-highlight">17 marka · 67 seri<br>2.000+ paket</p>
+          <p class="slide-highlight">17 marka · 67 seri · 2.000+ paket</p>
           <p>Marka, seri, kasa, motor ve paket seçerek daralt; yıl seçmezsen tüm yıllar listelenir.</p>
-          <a href="katalog.html" class="btn btn-outline">Kataloğa git</a>
+          <a href="katalog.html" class="btn btn-light">Kataloğa git</a>
         </div>
-        <img class="slide-car" src="img/cars/suv-kirmizi.svg" alt="Kırmızı SUV araba çizimi">
+        <div class="slide-visual">
+          <img src="img/hero-katalog.svg" alt="Hız göstergesi ve adım adım seçim kutularından oluşan çizim">
+        </div>
       </article>
 
       <article class="slide" aria-roledescription="slide" aria-label="2 / 3">
-        <p class="slide-ribbon">Karşılaştır</p>
         <div class="slide-text">
+          <p class="slide-eyebrow">Karşılaştır</p>
           <h2>İki aracı yan yana koy</h2>
           <p class="slide-highlight">Beygir · tüketim · vites</p>
           <p>Seçtiğin iki paketin teknik özelliklerini tek tabloda gör, hangisinin önde olduğu vurgulansın.</p>
-          <a href="karsilastir.html" class="btn btn-outline">Karşılaştır</a>
+          <a href="karsilastir.html" class="btn btn-light">Karşılaştır</a>
         </div>
-        <img class="slide-car" src="img/cars/sedan-beyaz.svg" alt="Beyaz sedan araba çizimi">
+        <div class="slide-visual">
+          <img src="img/hero-karsilastir.svg" alt="İki aracın özelliklerini çubuklarla yan yana gösteren karşılaştırma çizimi">
+        </div>
       </article>
 
       <article class="slide" aria-roledescription="slide" aria-label="3 / 3">
-        <p class="slide-ribbon">Elektrikli</p>
         <div class="slide-text">
+          <p class="slide-eyebrow">Elektrikli</p>
           <h2>Elektrikliye geçiş</h2>
           <p class="slide-highlight">Togg T10X · T10F</p>
           <p>Elektrikli modellerin menzil paketlerini ve güç seçeneklerini incele.</p>
-          <a href="katalog.html?marka=Togg" class="btn btn-outline">Elektrikli modeller</a>
+          <a href="katalog.html?marka=Togg" class="btn btn-light">Elektrikli modeller</a>
         </div>
-        <img class="slide-car" src="img/cars/suv-sari.svg" alt="Sarı SUV araba çizimi">
+        <div class="slide-visual">
+          <img src="img/hero-elektrik.svg" alt="Şarj kablosuna bağlı, şarj olan batarya çizimi">
+        </div>
       </article>
 
       <button type="button" class="slider-arrow prev" id="slider-prev" aria-label="Önceki slayt">&#8249;</button>
@@ -86,58 +85,66 @@
       <ul class="range-track">
           <li class="range-item">
             <a href="katalog.html?marka=Renault&amp;seri=Megane">
-              <img src="img/cars/sedan-kirmizi.svg" alt="Renault Megane için kırmızı sedan çizimi" loading="lazy">
+              <span class="brand-badge brand-badge-lg" aria-hidden="true">RE</span>
               <h3>Renault Megane</h3>
-              <p>Sedan · Hatchback</p>
+              <p>Sedan · Hatchback · Elektrikli Crossover</p>
+              <p class="range-count">119 paket</p>
             </a>
           </li>
           <li class="range-item">
             <a href="katalog.html?marka=Fiat&amp;seri=Egea">
-              <img src="img/cars/sedan-beyaz.svg" alt="Fiat Egea için beyaz sedan çizimi" loading="lazy">
+              <span class="brand-badge brand-badge-lg" aria-hidden="true">FI</span>
               <h3>Fiat Egea</h3>
-              <p>Sedan · Hatchback · Cross</p>
+              <p>Sedan · Hatchback · Station Wagon · Cross</p>
+              <p class="range-count">186 paket</p>
             </a>
           </li>
           <li class="range-item">
             <a href="katalog.html?marka=Toyota&amp;seri=Corolla">
-              <img src="img/cars/hatchback-gumus.svg" alt="Toyota Corolla için gümüş hatchback çizimi" loading="lazy">
+              <span class="brand-badge brand-badge-lg" aria-hidden="true">TY</span>
               <h3>Toyota Corolla</h3>
               <p>Sedan · Hatchback</p>
+              <p class="range-count">85 paket</p>
             </a>
           </li>
           <li class="range-item">
             <a href="katalog.html?marka=Volkswagen&amp;seri=Golf">
-              <img src="img/cars/hatchback-mavi.svg" alt="Volkswagen Golf için mavi hatchback çizimi" loading="lazy">
+              <span class="brand-badge brand-badge-lg" aria-hidden="true">VW</span>
               <h3>Volkswagen Golf</h3>
               <p>Hatchback</p>
+              <p class="range-count">46 paket</p>
             </a>
           </li>
           <li class="range-item">
             <a href="katalog.html?marka=Togg&amp;seri=T10X">
-              <img src="img/cars/suv-sari.svg" alt="Togg T10X için sarı SUV çizimi" loading="lazy">
+              <span class="brand-badge brand-badge-lg" aria-hidden="true">TG</span>
               <h3>Togg T10X</h3>
-              <p>Elektrikli SUV</p>
+              <p>SUV</p>
+              <p class="range-count">15 paket</p>
             </a>
           </li>
           <li class="range-item">
             <a href="katalog.html?marka=Hyundai&amp;seri=Tucson">
-              <img src="img/cars/suv-lacivert.svg" alt="Hyundai Tucson için lacivert SUV çizimi" loading="lazy">
+              <span class="brand-badge brand-badge-lg" aria-hidden="true">HY</span>
               <h3>Hyundai Tucson</h3>
               <p>SUV</p>
+              <p class="range-count">35 paket</p>
             </a>
           </li>
           <li class="range-item">
             <a href="katalog.html?marka=Dacia&amp;seri=Duster">
-              <img src="img/cars/suv-kirmizi.svg" alt="Dacia Duster için kırmızı SUV çizimi" loading="lazy">
+              <span class="brand-badge brand-badge-lg" aria-hidden="true">DA</span>
               <h3>Dacia Duster</h3>
               <p>SUV</p>
+              <p class="range-count">36 paket</p>
             </a>
           </li>
           <li class="range-item">
             <a href="katalog.html?marka=Ford&amp;seri=Focus">
-              <img src="img/cars/hatchback-sari.svg" alt="Ford Focus için sarı hatchback çizimi" loading="lazy">
+              <span class="brand-badge brand-badge-lg" aria-hidden="true">FO</span>
               <h3>Ford Focus</h3>
               <p>Sedan · Hatchback</p>
+              <p class="range-count">78 paket</p>
             </a>
           </li>
       </ul>

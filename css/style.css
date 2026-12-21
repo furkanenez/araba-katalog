@@ -14,9 +14,8 @@
   --color-text-muted: #5b6475;
   --color-primary: #0b4ea2;        /* otomotiv mavisi */
   --color-primary-dark: #083a7a;
-  --color-accent: #e4002b;         /* vurgu kırmızısı (kampanya şeridi vb.) */
-  --color-navy: #0a1f44;           /* duyuru şeridi */
-  --color-image-bg: #f7f9fb;       /* araba görsellerinin zemini */
+  --color-accent: #e4002b;         /* vurgu kırmızısı */
+  --color-highlight: #ffd23f;      /* slaytlardaki sarı vurgu */
   --color-border: #e2e5eb;
   --color-success: #2a9d8f;
   --color-error: #c1121f;
@@ -45,7 +44,6 @@ body.dark {
   --color-border: #2c3340;
   --color-primary: #3d7bd9;
   --color-primary-dark: #2a62b8;
-  --color-image-bg: #232a36;
   --shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
   --shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.6);
 }
@@ -129,35 +127,6 @@ h1, h2, h3 {
 .logo span {
   font-weight: 800;
   color: var(--color-primary);
-}
-
-/* ---------- 3b. DUYURU ŞERİDİ (kayan yazı) ---------- */
-.top-bar {
-  overflow: hidden;
-  background-color: var(--color-navy);
-  color: #ffffff;
-  font-size: 0.85rem;
-  font-weight: 500;
-}
-
-.top-bar-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 30s linear infinite;
-}
-
-.top-bar-track p {
-  padding: 0.45rem 2rem;
-  white-space: nowrap;
-}
-
-.top-bar strong {
-  display: inline-block;
-  margin-right: 0.4rem;
-  padding: 0 0.4rem;
-  border-radius: 3px;
-  background-color: var(--color-accent);
-  font-weight: 700;
 }
 
 .main-nav {
@@ -256,11 +225,10 @@ h1, h2, h3 {
   cursor: pointer;
 }
 
-/* Mavi zemin üstünde içi boş beyaz çerçeveli buton */
-.btn-outline {
-  background-color: transparent;
-  border-color: #ffffff;
-  color: #ffffff;
+/* Mavi zemin üstünde beyaz buton */
+.btn-light {
+  background-color: #ffffff;
+  color: var(--color-primary-dark);
 }
 
 /* Sayfa genişliğini sınırlayan iç kutu */
@@ -297,7 +265,10 @@ main.home {
   position: relative;
   overflow: hidden;
   color: #ffffff;
-  background: linear-gradient(115deg, #0d5bbf 0%, var(--color-primary) 45%, #062a5e 100%);
+  background:
+    radial-gradient(circle at 85% 15%, rgba(127, 179, 255, 0.35), transparent 45%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0 2px, transparent 2px 28px),
+    linear-gradient(120deg, #0d5bbf 0%, #0b4ea2 45%, #062a5e 100%);
 }
 
 .slide {
@@ -305,7 +276,7 @@ main.home {
   position: relative;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 5rem 3.5rem 3.5rem;
+  padding: 3rem 3.5rem 3.5rem;
   grid-template-columns: 1fr;
   align-items: center;
   gap: 1rem;
@@ -316,10 +287,30 @@ main.home {
   animation: slideIn 0.6s ease both;
 }
 
+/* Başlığın üstündeki küçük etiket (sarı çizgi + yazı) */
+.slide-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-highlight);
+}
+
+.slide-eyebrow::before {
+  content: "";
+  width: 2rem;
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--color-highlight);
+}
+
 .slide-text h1,
 .slide-text h2 {
   font-size: 2rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.1;
   margin-bottom: 0.75rem;
 }
@@ -337,27 +328,20 @@ main.home {
   opacity: 0.95;
 }
 
-.slide-car {
-  width: 100%;
-  max-width: 460px;
+/* Sağdaki yarı saydam çizim paneli */
+.slide-visual {
   justify-self: center;
+  width: 100%;
+  max-width: 420px;
+  padding: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 24px;
+  background-color: rgba(255, 255, 255, 0.06);
 }
 
-/* Sol üst köşedeki çapraz kırmızı şerit */
-.slide-ribbon {
-  position: absolute;
-  top: 1.6rem;
-  left: -3.2rem;
-  width: 13rem;
-  padding: 0.35rem 0;
-  transform: rotate(-35deg);
-  background-color: var(--color-accent);
-  text-align: center;
-  font-weight: 800;
-  font-size: 0.85rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+.slide-visual img {
+  width: 100%;
+  aspect-ratio: 360 / 300;
 }
 
 /* Önceki / sonraki okları */
@@ -448,11 +432,17 @@ main.home {
   text-align: center;
 }
 
-.range-item img {
-  width: 100%;
-  aspect-ratio: 405 / 190;
-  object-fit: contain;
-  margin-bottom: 0.5rem;
+.range-item a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.range-count {
+  margin-top: 0.4rem;
+  font-weight: 700;
+  color: var(--color-primary);
 }
 
 .range-item h3 {
@@ -512,20 +502,13 @@ textarea {
 
 .car-card {
   position: relative;
+  border-top: 4px solid var(--color-primary);   /* kartın üstünde ince mavi şerit */
   display: flex;
   flex-direction: column;
   background-color: var(--color-surface);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   overflow: hidden;
-}
-
-.car-card img {
-  width: 100%;
-  height: 170px;
-  padding: 1rem 1rem 0.5rem;
-  object-fit: contain;
-  background-color: var(--color-image-bg);
 }
 
 .car-card-body {
@@ -732,6 +715,16 @@ textarea {
   letter-spacing: 0.02em;
 }
 
+/* Ana sayfadaki model kutularında büyük rozet (tüm kutularda aynı ölçü) */
+.brand-badge-lg {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 0.5rem;
+  border-radius: 14px;
+  font-size: 1rem;
+  background-color: var(--color-bg);
+}
+
 /* Logo dosyası kullanılırsa kutuya oranını bozmadan sığar */
 .brand-logo {
   object-fit: contain;
@@ -742,6 +735,7 @@ textarea {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  padding-right: 2.75rem;      /* sağ üstteki favori butonunun altında kalmasın */
 }
 
 /* ---------- 8. DURUM MESAJLARI (yükleniyor / hata) ---------- */
@@ -953,10 +947,6 @@ textarea {
     gap: 0.5rem;
   }
 
-  .car-card img {
-    height: 190px;
-  }
-
   .catalog-layout {
     grid-template-columns: 260px 1fr;
   }
@@ -1013,9 +1003,9 @@ textarea {
   transform: translateY(-2px);
 }
 
-.btn-outline:hover {
-  background-color: #ffffff;
-  color: var(--color-primary-dark);
+.btn-light:hover {
+  background-color: var(--color-highlight);
+  color: #0a2f6b;
 }
 
 .slider-arrow:hover {
@@ -1120,13 +1110,6 @@ textarea:focus {
   to {
     opacity: 1;
     transform: translateX(0);
-  }
-}
-
-/* 4) Duyuru şeridi sürekli sola kayar (içerik iki kez yazılı, -%50 = tam tur) */
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
   }
 }
 
