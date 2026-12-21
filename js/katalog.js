@@ -80,7 +80,7 @@ function updateFavoriteButton(button, car) {
   const favorite = isFavorite(car.id);
   const carName = car.brand + " " + car.series + " " + car.trim + " " + car.year;
   button.classList.toggle("is-favorite", favorite);
-  button.textContent = favorite ? "❤️" : "🤍";
+  button.textContent = favorite ? "♥" : "♡";
   button.setAttribute("aria-pressed", String(favorite));
   button.setAttribute("aria-label", favorite ? carName + " favorilerden çıkar" : carName + " favorilere ekle");
 }
@@ -301,10 +301,29 @@ function selectOption(rawValue) {
 }
 
 // ---------- Araç kartları ----------
+// Bir teknik özellik: üstte adı (dt), altta değeri (dd)
+function createSpec(name, value) {
+  const spec = document.createElement("div");
+  const term = document.createElement("dt");
+  term.textContent = name;
+  const detail = document.createElement("dd");
+  detail.textContent = value;
+  spec.append(term, detail);
+  return spec;
+}
+
 // Güvenlik: tüm metinler textContent ile yazılır.
 function createCarCard(car) {
   const card = document.createElement("article");
   card.className = "car-card";
+
+  const heading = document.createElement("div");
+  const title = document.createElement("h3");
+  title.textContent = car.brand + " " + car.series;
+  const subtitle = document.createElement("p");
+  subtitle.className = "car-trim";
+  subtitle.textContent = car.trim + ", " + car.body + ", " + car.year;
+  heading.append(title, subtitle);
 
   // Favori butonu: durumu localStorage'daki listeye göre
   const favButton = document.createElement("button");
@@ -313,38 +332,17 @@ function createCarCard(car) {
   favButton.dataset.id = car.id;
   updateFavoriteButton(favButton, car);
 
-  const body = document.createElement("div");
-  body.className = "car-card-body";
-
-  const title = document.createElement("h3");
-  title.className = "car-title";
-  const titleText = document.createElement("span");
-  titleText.textContent = car.brand + " " + car.series;
-  title.append(createBrandBadge(car.brand), titleText);
-
-  const subtitle = document.createElement("p");
-  subtitle.className = "car-trim";
-  subtitle.textContent = car.body + " · " + car.trim + " · " + car.year;
-
-  const specs = document.createElement("ul");
+  const specs = document.createElement("dl");
   specs.className = "car-specs";
-  [
-    car.fuel,
-    car.horsepower + " HP",
-    car.transmission,
-    car.consumption + " " + car.consumptionUnit,
-  ].forEach(function (text) {
-    const item = document.createElement("li");
-    item.textContent = text;
-    specs.appendChild(item);
-  });
+  specs.append(
+    createSpec("Motor", car.engine),
+    createSpec("Güç", car.horsepower + " HP"),
+    createSpec("Yakıt", car.fuel),
+    createSpec("Vites", car.transmission),
+    createSpec("Tüketim", car.consumption + " " + car.consumptionUnit)
+  );
 
-  const engine = document.createElement("p");
-  engine.className = "car-engine";
-  engine.textContent = "Motor: " + car.engine;
-
-  body.append(title, subtitle, specs, engine);
-  card.append(favButton, body);
+  card.append(createBrandBadge(car.brand), heading, favButton, specs);
   return card;
 }
 
@@ -366,7 +364,7 @@ function renderCars(matchingCars) {
 
   if (visibleCars.length === 0) {
     statusMessage.textContent = showOnlyFavorites && favoriteIds.length === 0
-      ? "Henüz favori eklemedin. Kartlardaki 🤍 butonuna basarak ekleyebilirsin."
+      ? "Henüz favori eklemedin. Kartlardaki ♡ butonuna basarak ekleyebilirsin."
       : "Aramana uygun araç bulunamadı.";
     return;
   }
