@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 405 190" role="img" aria-label="lacivert Station wagon araba çizimi">
+  <defs>
+    <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a4f7a"/>
+      <stop offset="0.55" stop-color="#3a4f7a"/>
+      <stop offset="1" stop-color="#141f3a"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a5868"/>
+      <stop offset="0.5" stop-color="#1f2833"/>
+      <stop offset="1" stop-color="#36414f"/>
+    </linearGradient>
+    <radialGradient id="rim" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#eef1f4"/>
+      <stop offset="1" stop-color="#9aa4b0"/>
+    </radialGradient>
+    <clipPath id="glassClip"><path d="M68,98 L74,74 C75,71 77,70 80,70 L238,70 C256,70 272,82 290,98 Z"/></clipPath>
+    <clipPath id="bodyClip"><path d="M28,140 C28,119 36,111 50,107 L58,74 C60,67 66,63 74,63 L242,63 C266,63 286,77 308,97 L350,103 C368,106 376,117 376,130 L376,141 C376,146 372,150 366,150 L34,150 C30,150 28,146 28,141 Z"/></clipPath>
+    <radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#000" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="203" cy="172" rx="190" ry="12" fill="url(#shadow)"/>
+  <path d="M28,140 C28,119 36,111 50,107 L58,74 C60,67 66,63 74,63 L242,63 C266,63 286,77 308,97 L350,103 C368,106 376,117 376,130 L376,141 C376,146 372,150 366,150 L34,150 C30,150 28,146 28,141 Z" fill="url(#paint)"/>
+  <path d="M68,98 L74,74 C75,71 77,70 80,70 L238,70 C256,70 272,82 290,98 Z" fill="url(#glass)"/>
+  <rect x="177" y="40" width="6" height="62" fill="#141f3a" clip-path="url(#glassClip)"/>
+  <path d="M68,0" fill="none"/>
+  <rect x="0" y="138" width="405" height="14" fill="#141f3a" opacity="0.35" clip-path="url(#bodyClip)"/>
+  <g clip-path="url(#bodyClip)">
+    <circle cx="96" cy="148" r="33" fill="#101216"/>
+    <circle cx="306" cy="148" r="33" fill="#101216"/>
+  </g>
+  <path d="M182,104 L182,142" stroke="#141f3a" stroke-width="1.5" opacity="0.7"/>
+  <path d="M60,116 L356,116" stroke="#ffffff" stroke-width="2" opacity="0.35"/>
+  <rect x="194" y="112" width="16" height="4" rx="2" fill="#141f3a" opacity="0.8"/>
+  <ellipse cx="362" cy="114" rx="11" ry="5" fill="#fff6d1" stroke="#d7c98f"/>
+  <rect x="32" y="108" width="10" height="9" rx="3" fill="#d1121f"/>
+  <circle cx="96" cy="148" r="29" fill="#16181c"/><circle cx="96" cy="148" r="25" fill="#24272d"/><circle cx="96" cy="148" r="15.5" fill="url(#rim)"/><line x1="96" y1="148" x2="109.8" y2="148.0" stroke="#7d8793" stroke-width="3" stroke-linecap="round"/><line x1="96" y1="148" x2="100.2" y2="161.1" stroke="#7d8793" stroke-width="3" stroke-linecap="round"/><line x1="96" y1="148" x2="84.9" y2="156.1" stroke="#7d8793" stroke-width="3" stroke-linecap="round"/><line x1="96" y1="148" x2="84.9" y2="139.9" stroke="#7d8793" stroke-width="3" stroke-linecap="round"/><line x1="96" y1="148" x2="100.2" y2="134.9" stroke="#7d8793" stroke-width="3" stroke-linecap="round"/><circle cx="96" cy="148" r="4.0" fill="#5c6470"/>
+  <circle cx="306" cy="148" r="29" fill="#16181c"/><circle cx="306" cy="148" r="25" fill="#24272d"/><circle cx="306" cy="148" r="15.5" fill="url(#rim)"/><line x1="306" y1="148" x2="319.8" y2="148.0" stroke="#7d8793" stroke-width="3" stroke-linecap="round"/><line x1="306" y1="148" x2="310.2" y2="161.1" stroke="#7d8793" stroke-width="3" stroke-linecap="round"/><line x1="306" y1="148" x2="294.9" y2="156.1" stroke="#7d8793" stroke-width="3" stroke-linecap="round"/><line x1="306" y1="148" x2="294.9" y2="139.9" stroke="#7d8793" stroke-width="3" stroke-linecap="round"/><line x1="306" y1="148" x2="310.2" y2="134.9" stroke="#7d8793" stroke-width="3" stroke-linecap="round"/><circle cx="306" cy="148" r="4.0" fill="#5c6470"/>
+</svg>
