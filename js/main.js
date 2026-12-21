@@ -1,6 +1,6 @@
 // =========================================================
 // Araba Katalog - Ortak JavaScript (tüm sayfalarda çalışır)
-// Burada: mobil hamburger menü
+// Burada: mobil açılır menü ve karanlık mod
 // =========================================================
 
 const menuToggle = document.getElementById("menu-toggle");
@@ -18,7 +18,7 @@ function closeMenu() {
   menuToggle.setAttribute("aria-expanded", "false");
 }
 
-// 1. olay: click -> hamburger butonuna tıklanınca menü açılır/kapanır
+// 1. olay: click -> Menü butonuna tıklanınca menü açılır/kapanır
 menuToggle.addEventListener("click", toggleMenu);
 
 // 2. olay: keydown -> Escape tuşuna basılınca açık menü kapanır
@@ -57,7 +57,7 @@ function saveTheme(theme) {
 function applyTheme(theme) {
   const isDark = theme === "dark";
   document.body.classList.toggle("dark", isDark);
-  themeToggle.textContent = isDark ? "☀️" : "🌙";
+  themeToggle.textContent = isDark ? "Açık" : "Koyu";
   themeToggle.setAttribute("aria-pressed", String(isDark));
   themeToggle.setAttribute("aria-label", isDark ? "Açık temaya geç" : "Karanlık temaya geç");
 }
