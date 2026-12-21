@@ -496,7 +496,8 @@ textarea {
 .car-grid,
 .model-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  /* min(260px, 100%): çok dar ekranda kart ekrandan taşmasın */
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
   gap: 1.25rem;
 }
 
@@ -576,7 +577,7 @@ textarea {
 /* Telefonda tek sütun; masaüstünde solda seçim paneli + sağda içerik */
 .catalog-layout {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);   /* içerik ekrandan geniş olamasın */
   gap: 1.25rem;
   align-items: start;
 }
@@ -641,6 +642,7 @@ textarea {
 
 .search-box input {
   flex: 1 1 180px;
+  min-width: 0;
 }
 
 .search-box {
@@ -773,7 +775,8 @@ textarea {
 
 .picker-fields {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* minmax(0, 1fr): uzun seçenek adları sütunu taşırmasın */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 0.75rem;
 }
 
@@ -781,6 +784,11 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
+}
+
+.picker-field select {
+  width: 100%;
+  min-width: 0;
 }
 
 .picker-field label {
@@ -802,9 +810,39 @@ textarea {
   margin-bottom: 1.5rem;
 }
 
-.compare-select label,
 .brand-select label {
   font-weight: 600;
+}
+
+.compare-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.compare-summary {
+  margin-bottom: 0.75rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* Dar ekranda tablo taşarsa yatay kaydırılır */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.compare-table caption {
+  padding: 0.75rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.compare-table th[scope="row"] {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  text-align: left;
 }
 
 .compare-table {
@@ -995,7 +1033,7 @@ textarea {
   }
 
   .catalog-layout {
-    grid-template-columns: 260px 1fr;
+    grid-template-columns: 260px minmax(0, 1fr);
   }
 
   .selection-panel {
