@@ -8,6 +8,41 @@ const DATA_URL = "data.json";
 
 const statusMessage = document.getElementById("status-message");
 const compareResult = document.getElementById("compare-result");
+const swapButton = document.getElementById("swap-button");
+const resetButton = document.getElementById("reset-button");
+
+// Son karşılaştırma localStorage'da saklanır: { a: 12, b: 340 }
+const COMPARE_STORAGE_KEY = "araba-katalog-karsilastirma";
+
+// Tablodaki satırlar. "better": hangi değerin daha iyi sayılacağı
+const COMPARE_ROWS = [
+  { label: "Marka / Seri", getText: function (car) { return car.brand + " " + car.series; } },
+  { label: "Kasa", getText: function (car) { return car.body; } },
+  { label: "Motor", getText: function (car) { return car.engine; } },
+  { label: "Paket", getText: function (car) { return car.trim; } },
+  {
+    label: "Model yılı",
+    getText: function (car) { return String(car.year); },
+    getNumber: function (car) { return car.year; },
+    better: "higher",
+  },
+  { label: "Yakıt", getText: function (car) { return car.fuel; } },
+  {
+    label: "Motor gücü",
+    getText: function (car) { return car.horsepower + " HP"; },
+    getNumber: function (car) { return car.horsepower; },
+    better: "higher",
+  },
+  { label: "Vites", getText: function (car) { return car.transmission; } },
+  {
+    label: "Ortalama tüketim",
+    getText: function (car) { return car.consumption + " " + car.consumptionUnit; },
+    getNumber: function (car) { return car.consumption; },
+    better: "lower",
+    // Benzin (L/100 km) ile elektrik (kWh/100 km) birbiriyle kıyaslanmaz
+    isComparable: function (carA, carB) { return carA.consumptionUnit === carB.consumptionUnit; },
+  },
+];
 
 // Seçim adımları (katalogdakiyle aynı sıra). "key" -> data.json alanı
 const PICKER_STEPS = [
@@ -166,18 +201,148 @@ function getSelectedCar(side) {
   return complete ? getMatchingCars(side, PICKER_STEPS.length)[0] || null : null;
 }
 
-// ---------- Karşılaştırma alanı ----------
+// ---------- Karşılaştırma tablosu ----------
+// Hangi araç daha iyi? "a", "b" veya null (eşit / kıyaslanamaz)
+function findBetterSide(row, carA, carB) {
+  if (!row.better || (row.isComparable && !row.isComparable(carA, carB))) {
+    return null;
+  }
+  const valueA = row.getNumber(carA);
+  const valueB = row.getNumber(carB);
+  if (valueA === valueB) {
+    return null;
+  }
+  const aIsHigher = valueA > valueB;
+  if (row.better === "higher") {
+    return aIsHigher ? "a" : "b";
+  }
+  return aIsHigher ? "b" : "a";
+}
+
+function createCell(tagName, text) {
+  const cell = document.createElement(tagName);
+  cell.textContent = text;
+  return cell;
+}
+
+function createValueCell(text, isBetter) {
+  const cell = createCell("td", text);
+  if (isBetter) {
+    cell.classList.add("better");
+    // Ekran okuyucular renk göremez, bu yüzden yazıyla da belirtilir
+    const note = document.createElement("span");
+    note.className = "visually-hidden";
+    note.textContent = " (daha iyi)";
+    cell.appendChild(note);
+  }
+  return cell;
+}
+
+function buildComparisonTable(carA, carB) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "table-wrapper";
+
+  const table = document.createElement("table");
+  table.className = "compare-table";
+
+  const caption = document.createElement("caption");
+  caption.textContent = "Teknik özellik karşılaştırması (daha iyi değerler yeşil)";
+  table.appendChild(caption);
+
+  const thead = document.createElement("thead");
+  const headRow = document.createElement("tr");
+  ["Özellik", "1. Araç", "2. Araç"].forEach(function (title) {
+    const th = createCell("th", title);
+    th.scope = "col";
+    headRow.appendChild(th);
+  });
+  thead.appendChild(headRow);
+
+  const tbody = document.createElement("tbody");
+  const wins = { a: 0, b: 0 };
+
+  COMPARE_ROWS.forEach(function (row) {
+    const betterSide = findBetterSide(row, carA, carB);
+    if (betterSide) {
+      wins[betterSide]++;
+    }
+
+    const tr = document.createElement("tr");
+    const th = createCell("th", row.label);
+    th.scope = "row";
+    tr.append(
+      th,
+      createValueCell(row.getText(carA), betterSide === "a"),
+      createValueCell(row.getText(carB), betterSide === "b")
+    );
+    tbody.appendChild(tr);
+  });
+
+  table.append(thead, tbody);
+  wrapper.appendChild(table);
+  return { element: wrapper, wins: wins };
+}
+
 function renderComparison() {
   const carA = getSelectedCar("a");
   const carB = getSelectedCar("b");
 
   compareResult.replaceChildren();
+  saveComparison(carA, carB);
 
   if (!carA || !carB) {
     const hint = document.createElement("p");
     hint.className = "status";
     hint.textContent = "Karşılaştırma tablosu için iki aracın da tüm adımlarını seç.";
     compareResult.appendChild(hint);
+    return;
+  }
+
+  const result = buildComparisonTable(carA, carB);
+
+  const summary = document.createElement("p");
+  summary.className = "compare-summary";
+  if (result.wins.a === result.wins.b) {
+    summary.textContent = "Sonuç: iki araç kıyaslanan kalemlerde eşit (" + result.wins.a + " - " + result.wins.b + ").";
+  } else {
+    const leader = result.wins.a > result.wins.b ? "1. araç" : "2. araç";
+    summary.textContent = "Sonuç: " + leader + " öne çıkıyor (" + result.wins.a + " - " + result.wins.b + ").";
+  }
+
+  compareResult.append(summary, result.element);
+}
+
+// ---------- localStorage: son karşılaştırmayı hatırla ----------
+function saveComparison(carA, carB) {
+  try {
+    localStorage.setItem(COMPARE_STORAGE_KEY, JSON.stringify({
+      a: carA ? carA.id : null,
+      b: carB ? carB.id : null,
+    }));
+  } catch (error) {
+    // Kaydedilemezse karşılaştırma sadece bu oturumda kalır
+  }
+}
+
+function loadSavedComparison() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(COMPARE_STORAGE_KEY));
+    return saved && typeof saved === "object" ? saved : {};
+  } catch (error) {
+    return {};
+  }
+}
+
+// Kayıtlı aracın bilgilerini o tarafın seçimlerine yazar
+function setSelectionsFromCar(side, carId) {
+  const car = allCars.find(function (item) {
+    return item.id === carId;
+  });
+  pickers[side].selections = {};
+  if (car) {
+    PICKER_STEPS.forEach(function (step) {
+      pickers[side].selections[step.key] = car[step.key];
+    });
   }
 }
 
@@ -188,6 +353,25 @@ Object.keys(pickers).forEach(function (side) {
     const select = event.target;
     handlePickerChange(select.dataset.side, select.dataset.key, select.value);
   });
+});
+
+// click: iki aracın yerini değiştir
+swapButton.addEventListener("click", function () {
+  const temporary = pickers.a.selections;
+  pickers.a.selections = pickers.b.selections;
+  pickers.b.selections = temporary;
+  renderPicker("a");
+  renderPicker("b");
+  renderComparison();
+});
+
+// click: tüm seçimleri temizle
+resetButton.addEventListener("click", function () {
+  pickers.a.selections = {};
+  pickers.b.selections = {};
+  renderPicker("a");
+  renderPicker("b");
+  renderComparison();
 });
 
 // ---------- Veriyi çekme: fetch + async/await ----------
@@ -204,6 +388,12 @@ async function loadCars() {
     statusMessage.textContent = "";
     buildPicker("a");
     buildPicker("b");
+
+    // Önceki ziyaretten kalan karşılaştırmayı geri yükle
+    const saved = loadSavedComparison();
+    setSelectionsFromCar("a", saved.a);
+    setSelectionsFromCar("b", saved.b);
+
     renderPicker("a");
     renderPicker("b");
     renderComparison();
