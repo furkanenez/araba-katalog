@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" role="img" aria-label="Sedan araba çizimi">
-  <rect width="400" height="220" fill="#e9edf3"/>
-  <rect x="0" y="170" width="400" height="50" fill="#cfd6e0"/>
-  <path d="M40 150 L60 115 Q70 100 95 98 L140 96 L175 62 Q185 55 200 55 L270 55 Q285 55 295 65 L325 96 L345 100 Q365 104 365 125 L365 150 Z" fill="#d62828"/>
-  <path d="M182 92 L205 66 L255 66 L255 92 Z M265 92 L265 66 L285 66 Q290 66 294 71 L312 92 Z" fill="#bfe3f5"/>
-  <circle cx="110" cy="152" r="24" fill="#222"/><circle cx="110" cy="152" r="10" fill="#aaa"/>
-  <circle cx="300" cy="152" r="24" fill="#222"/><circle cx="300" cy="152" r="10" fill="#aaa"/>
-</svg>
