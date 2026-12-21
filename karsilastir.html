@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
+  <script src="js/karsilastir.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -33,21 +34,27 @@
 
   <main>
     <section class="page-intro">
-      <h1>Araba Karşılaştır</h1>
-      <p>İki araba seç, özellikleri yan yana görelim.</p>
+      <h1>Araç Karşılaştır</h1>
+      <p>İki aracı marka, seri, kasa, motor, paket ve yıl seçerek belirle; teknik özellikleri yan yana gör.</p>
     </section>
 
-    <section class="compare-select" aria-label="Araba seçimi">
-      <label for="car-a">1. Araba</label>
-      <select id="car-a">
-        <option value="">Seçiniz</option>
-      </select>
+    <p id="status-message" class="status" aria-live="polite"></p>
 
-      <label for="car-b">2. Araba</label>
-      <select id="car-b">
-        <option value="">Seçiniz</option>
-      </select>
-    </section>
+    <div class="compare-pickers">
+      <section class="compare-picker" aria-labelledby="picker-a-title">
+        <h2 id="picker-a-title">1. Araç</h2>
+        <div class="picker-fields" id="picker-a">
+          <!-- Seçim kutuları JavaScript ile oluşturulacak -->
+        </div>
+      </section>
+
+      <section class="compare-picker" aria-labelledby="picker-b-title">
+        <h2 id="picker-b-title">2. Araç</h2>
+        <div class="picker-fields" id="picker-b">
+          <!-- Seçim kutuları JavaScript ile oluşturulacak -->
+        </div>
+      </section>
+    </div>
 
     <section id="compare-result" class="compare-result" aria-live="polite">
       <!-- Karşılaştırma tablosu JavaScript ile oluşturulacak -->

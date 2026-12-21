@@ -750,7 +750,50 @@ textarea {
 }
 
 /* ---------- 9. KARŞILAŞTIRMA ---------- */
-.compare-select,
+/* İki seçim kutusu: telefonda alt alta, tablette yan yana (Grid) */
+.compare-pickers {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.compare-picker {
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  border-top: 4px solid var(--color-primary);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+.compare-picker h2 {
+  font-size: 1.15rem;
+  margin-bottom: 0.75rem;
+}
+
+.picker-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.picker-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.picker-field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.picker-field select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .brand-select {
   display: flex;
   flex-wrap: wrap;
@@ -882,6 +925,10 @@ textarea {
 
   .range-track {
     grid-auto-columns: 40%;
+  }
+
+  .compare-pickers {
+    grid-template-columns: 1fr 1fr;
   }
 
   .container {
