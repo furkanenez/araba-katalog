@@ -431,7 +431,29 @@ textarea {
 }
 
 .search-box input {
-  flex: 1;
+  flex: 1 1 180px;
+}
+
+.search-box {
+  flex-wrap: wrap;
+}
+
+/* Aç/kapa butonu (ör. "Sadece favorilerim") */
+.toggle-btn {
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggle-btn.active {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #ffffff;
 }
 
 .step-options {
@@ -675,6 +697,7 @@ body,
 .model-card,
 .fav-btn,
 .option-btn,
+.toggle-btn,
 input,
 select,
 textarea {
@@ -750,6 +773,10 @@ textarea {
 
 .path-btn:hover {
   text-decoration: underline;
+}
+
+.toggle-btn:hover {
+  border-color: var(--color-accent);
 }
 
 /* ---------- :focus (klavyeyle Tab ile gelince) ---------- */

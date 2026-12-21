@@ -13,6 +13,10 @@ const searchInput = document.getElementById("search-input");
 const stepTitle = document.getElementById("step-title");
 const stepOptions = document.getElementById("step-options");
 const selectionPath = document.getElementById("selection-path");
+const favoritesToggle = document.getElementById("favorites-toggle");
+
+// "Sadece favorilerim" açık mı?
+let showOnlyFavorites = false;
 
 // Seçim adımları sırayla. "key" -> data.json'daki alan adı.
 // Yıl adımı isteğe bağlı: seçilmezse tüm yıllar gösterilir.
@@ -323,14 +327,18 @@ function renderCars(matchingCars) {
     const fullText = normalizeText(
       [car.brand, car.series, car.body, car.engine, car.trim, car.year].join(" ")
     );
-    return fullText.includes(searchText);
+    const matchesSearch = fullText.includes(searchText);
+    const matchesFavorite = !showOnlyFavorites || isFavorite(car.id);
+    return matchesSearch && matchesFavorite;
   });
 
   carList.replaceChildren();
   statusMessage.classList.remove("error");
 
   if (visibleCars.length === 0) {
-    statusMessage.textContent = "Aramana uygun araç bulunamadı.";
+    statusMessage.textContent = showOnlyFavorites && favoriteIds.length === 0
+      ? "Henüz favori eklemedin. Kartlardaki 🤍 butonuna basarak ekleyebilirsin."
+      : "Aramana uygun araç bulunamadı.";
     return;
   }
 
@@ -377,6 +385,19 @@ carList.addEventListener("click", function (event) {
   });
   toggleFavorite(carId);
   updateFavoriteButton(button, car);
+
+  // Favori filtresi açıksa, favoriden çıkarılan kart listeden kalksın
+  if (showOnlyFavorites) {
+    renderCars(getMatchingCars());
+  }
+});
+
+// click: "Sadece favorilerim" butonu filtreyi açar/kapatır (classList)
+favoritesToggle.addEventListener("click", function () {
+  showOnlyFavorites = !showOnlyFavorites;
+  favoritesToggle.classList.toggle("active", showOnlyFavorites);
+  favoritesToggle.setAttribute("aria-pressed", String(showOnlyFavorites));
+  renderCars(getMatchingCars());
 });
 
 // input: arama kutusuna her harf yazıldığında seçenekler ve kartlar süzülür
