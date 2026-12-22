@@ -33,17 +33,9 @@ document.addEventListener("keydown", function (event) {
 // Tercih localStorage'da saklanır, sayfa açılınca hatırlanır.
 // =========================================================
 
-const THEME_STORAGE_KEY = "araba-katalog-tema";
+// Kayıtlı temayı okuma ve ilk uygulama js/tema.js dosyasındadır.
+const rootElement = document.documentElement;
 const themeToggle = document.getElementById("theme-toggle");
-
-// localStorage bazı tarayıcı ayarlarında hata verebilir, bu yüzden try/catch
-function readSavedTheme() {
-  try {
-    return localStorage.getItem(THEME_STORAGE_KEY);
-  } catch (error) {
-    return null;
-  }
-}
 
 function saveTheme(theme) {
   try {
@@ -53,10 +45,10 @@ function saveTheme(theme) {
   }
 }
 
-// Temayı uygular: body'ye "dark" sınıfını ekler veya çıkarır (classList)
+// Temayı uygular: <html> etiketine "dark" sınıfını ekler veya çıkarır (classList)
 function applyTheme(theme) {
   const isDark = theme === "dark";
-  document.body.classList.toggle("dark", isDark);
+  rootElement.classList.toggle("dark", isDark);
   themeToggle.textContent = isDark ? "Açık" : "Koyu";
   themeToggle.setAttribute("aria-pressed", String(isDark));
   themeToggle.setAttribute("aria-label", isDark ? "Açık temaya geç" : "Karanlık temaya geç");
@@ -64,10 +56,17 @@ function applyTheme(theme) {
 
 // click: tema butonuna basınca açık/koyu arasında geçiş yapılır
 themeToggle.addEventListener("click", function () {
-  const newTheme = document.body.classList.contains("dark") ? "light" : "dark";
+  const newTheme = rootElement.classList.contains("dark") ? "light" : "dark";
   applyTheme(newTheme);
   saveTheme(newTheme);
 });
 
-// Sayfa açılınca kayıtlı temayı uygula (kayıt yoksa açık tema)
-applyTheme(readSavedTheme() === "dark" ? "dark" : "light");
+// storage: site başka bir sekmede de açıksa tema orada da aynı anda değişir
+window.addEventListener("storage", function (event) {
+  if (event.key === THEME_STORAGE_KEY) {
+    applyTheme(event.newValue === "light" ? "light" : "dark");
+  }
+});
+
+// Sayfa açılınca buton yazısını geçerli temaya göre ayarla
+applyTheme(rootElement.classList.contains("dark") ? "dark" : "light");
