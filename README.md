@@ -100,11 +100,11 @@ araba-katalog/
 
 ## Yapay zekâ kullanımı beyanı
 
-Bu projede yapay zekâ araçlarından yararlanıldı:
+Bu projede yapay zekâ araçlarından yararlanıldı. Kodun büyük bölümü Claude tarafından yazıldı. Konu, tasarım kararları, istenen özellikler, deneme ve onay bana aittir.
 
 | Araç | Nerede? | Nasıl? |
 |---|---|---|
-| Claude (Anthropic) | HTML, CSS ve JavaScript dosyaları | Kod ve tasarım, istek ve geri bildirimlerim doğrultusunda Claude ile birlikte adım adım yazıldı; sonuçları tarayıcıda deneyip onayladım |
+| Claude (Anthropic) | HTML, CSS ve JavaScript dosyaları | Kod, istek ve geri bildirimlerim doğrultusunda adım adım Claude tarafından yazıldı; sonuçları tarayıcıda deneyip onayladım |
 | Claude (Anthropic) | `data.json` | Araç kayıtları ve yaklaşık teknik değerler oluşturuldu |
 | Claude (Anthropic) | `README.md` ve ekran görüntüleri | Metin hazırlandı, sayfa görüntüleri alındı |
 | Gemini (Google) | `img/hero-*.webp` | Üç slaytın araç görselleri üretildi; yazıların temizlenmesi ve büyütme işlemi Claude ile yapıldı |
