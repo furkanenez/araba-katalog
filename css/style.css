@@ -885,22 +885,24 @@ label {
   margin-bottom: 0.4rem;
 }
 
-.catalog-link {
-  display: inline-block;
-  margin-top: 0.5rem;
-  font-weight: 600;
-  text-underline-offset: 4px;
+.model-section {
+  margin-top: 2.5rem;
 }
 
-.catalog-link[hidden] {
+.model-section[hidden] {
   display: none;
+}
+
+.model-section > h2 {
+  margin-bottom: 0.4rem;
+  font-size: 1.45rem;
 }
 
 .model-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
   gap: 4px;
-  margin-top: 1.5rem;
+  margin-top: 1.1rem;
 }
 
 .model-card {
@@ -908,7 +910,7 @@ label {
   background-color: var(--color-surface);
 }
 
-.model-card h2 {
+.model-card h3 {
   font-size: 1.1rem;
   font-weight: 600;
   overflow-wrap: anywhere;
@@ -918,6 +920,27 @@ label {
   margin-top: 0.3rem;
   color: var(--color-text-muted);
   font-size: 0.95rem;
+}
+
+/* Katalogda olan seri: kırmızı kenar ve tıklanabilir ad. Bağlantının
+   ::after alanı kartı kapladığı için kartın her yerine basılabilir. */
+.model-card.in-catalog {
+  position: relative;
+  border-left: 3px solid var(--color-accent);
+}
+
+.in-catalog a {
+  text-decoration: none;
+}
+
+.in-catalog a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.model-card .model-count {
+  color: var(--color-text);
 }
 
 /* ---------- 12. İLETİŞİM FORMU ---------- */
@@ -1237,6 +1260,7 @@ body,
 .range-item a,
 .option-btn,
 .fav-btn,
+.model-card,
 input,
 select,
 textarea {
@@ -1285,7 +1309,8 @@ textarea {
   background-color: #ffffff;
 }
 
-.range-item a:hover {
+.range-item a:hover,
+.in-catalog:hover {
   background-color: var(--color-hover);
 }
 

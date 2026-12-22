@@ -37,25 +37,15 @@
   <main>
     <section class="page-intro">
       <h1>Marka Keşfet</h1>
-      <p>Bir marka seç, o markanın tüm modelleri canlı olarak NHTSA vPIC API'sinden gelsin.</p>
+      <p>Bir marka seç: önce katalogdaki serileri, ardından ABD'de kayıtlı diğer modelleri canlı olarak gör.</p>
     </section>
 
     <section class="brand-tools" aria-label="Marka seçimi ve arama">
       <div>
         <label for="brand-select">Marka</label>
-        <select id="brand-select">
+        <!-- Seçenekler JavaScript ile data.json'dan oluşturulacak -->
+        <select id="brand-select" disabled>
           <option value="">Marka seçiniz</option>
-          <option value="bmw">BMW</option>
-          <option value="fiat">Fiat</option>
-          <option value="ford">Ford</option>
-          <option value="honda">Honda</option>
-          <option value="hyundai">Hyundai</option>
-          <option value="kia">Kia</option>
-          <option value="mercedes-benz">Mercedes-Benz</option>
-          <option value="nissan">Nissan</option>
-          <option value="renault">Renault</option>
-          <option value="toyota">Toyota</option>
-          <option value="volkswagen">Volkswagen</option>
         </select>
       </div>
       <div>
@@ -64,11 +54,22 @@
       </div>
     </section>
 
-    <p id="api-status" class="status" aria-live="polite"></p>
-    <a id="catalog-link" class="catalog-link" href="katalog.html" hidden>Katalogda aç</a>
+    <p id="page-status" class="status" aria-live="polite"></p>
 
-    <section id="model-list" class="model-grid" aria-label="Model listesi">
-      <!-- Modeller JavaScript ile API'den oluşturulacak -->
+    <section id="catalog-section" class="model-section" aria-labelledby="catalog-title" hidden>
+      <h2 id="catalog-title">Katalogdaki seriler</h2>
+      <p id="catalog-status" class="status" aria-live="polite"></p>
+      <div id="catalog-list" class="model-grid">
+        <!-- Seriler JavaScript ile data.json'dan oluşturulacak -->
+      </div>
+    </section>
+
+    <section id="api-section" class="model-section" aria-labelledby="api-title" hidden>
+      <h2 id="api-title">ABD'deki diğer modeller</h2>
+      <p id="api-status" class="status" aria-live="polite"></p>
+      <div id="api-list" class="model-grid">
+        <!-- Modeller JavaScript ile API'den oluşturulacak -->
+      </div>
     </section>
   </main>
 
