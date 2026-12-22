@@ -1,4 +1,4 @@
-Bu klasördeki logolar (16 marka) yalnızca markayı tanıtmak için kullanılır.
+Bu klasördeki logolar (21 marka) yalnızca markayı tanıtmak için kullanılır.
 Logolar ilgili markaların tescilli ticari markasıdır.
 
 Kaynak: https://github.com/filippofilip95/car-logos-dataset (logos/optimized)
