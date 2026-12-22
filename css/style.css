@@ -372,19 +372,17 @@ label {
   width: 160vw;
 }
 
-/* İki araç: başlık ve buton üstte ortada, araçlar altta */
+/* İki araç: telefonda diğer slaytlar gibi araçlar üstte, yazılar
+   altta; başlık, açıklama ve buton ortadadır */
 .slide-centered {
   justify-items: center;
-  padding-top: 2rem;
+  padding-top: 40vw;
   text-align: center;
 }
 
 .slide-centered .slide-image {
-  top: auto;
-  bottom: 5.5rem;
+  top: -5vw;                     /* araçların üstündeki boşluğu azaltır */
   width: 116vw;
-  -webkit-mask-image: linear-gradient(transparent, #000000 25%, #000000 80%, transparent);
-  mask-image: linear-gradient(transparent, #000000 25%, #000000 80%, transparent);
 }
 
 .slide h1,
@@ -398,6 +396,11 @@ label {
   margin-bottom: 1.5rem;
   color: #d3d8db;
   font-size: 1.05rem;
+}
+
+.slide-centered .slide-text p {
+  margin-inline: auto;
+  text-wrap: balance;           /* son satıra tek kelime düşmesin */
 }
 
 /* Oklar ve ışık çubukları: satırın tam ortasında */
