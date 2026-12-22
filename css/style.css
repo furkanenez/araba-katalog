@@ -267,7 +267,8 @@ input::placeholder {
   opacity: 1;
 }
 
-select:disabled {
+select:disabled,
+input:disabled {
   border-color: var(--color-border);
   background-color: transparent;
   color: var(--color-text-muted);
@@ -870,26 +871,53 @@ label {
 }
 
 /* ---------- 11. MARKA KEŞFET ---------- */
-.brand-select {
-  max-width: 420px;
-  margin-bottom: 2rem;
+/* Marka kutusu ve arama: telefonda alt alta, tablette yan yana */
+.brand-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  max-width: 820px;
+  margin-bottom: 1.5rem;
 }
 
-.brand-select label {
+.brand-tools label {
   display: block;
   margin-bottom: 0.4rem;
+}
+
+.catalog-link {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+.catalog-link[hidden] {
+  display: none;
 }
 
 .model-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
   gap: 4px;
+  margin-top: 1.5rem;
 }
 
 .model-card {
   padding: 1.1rem 1.25rem;
   background-color: var(--color-surface);
+}
+
+.model-card h2 {
+  font-size: 1.1rem;
   font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.model-card p {
+  margin-top: 0.3rem;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
 }
 
 /* ---------- 12. İLETİŞİM FORMU ---------- */
@@ -927,10 +955,16 @@ label {
 }
 
 .success-message {
-  margin-top: 1.25rem;
+  margin-top: 1.5rem;
+  padding: 1.1rem 1.25rem;
+  border-left: 4px solid var(--color-success);
+  background-color: var(--color-surface);
   color: var(--color-success);
-  font-size: 1.1rem;
   font-weight: 600;
+}
+
+.success-message:empty {
+  display: none;                 /* mesaj yokken boş kutu görünmesin */
 }
 
 /* =========================================================
@@ -1052,6 +1086,7 @@ label {
     font-size: 1.2rem;
   }
 
+  .brand-tools,
   #contact-form {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
