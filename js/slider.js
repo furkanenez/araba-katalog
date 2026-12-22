@@ -95,5 +95,15 @@ slider.addEventListener("mouseleave", startAutoplay);
 slider.addEventListener("focusin", stopAutoplay);
 slider.addEventListener("focusout", startAutoplay);
 
+// scroll: sayfa kayınca görselin üstündeki saydam başlık koyu zemine döner
+const siteHeader = document.getElementById("site-header");
+
+function updateHeaderBackground() {
+  siteHeader.classList.toggle("is-scrolled", window.scrollY > 40);
+}
+
+window.addEventListener("scroll", updateHeaderBackground, { passive: true });
+updateHeaderBackground();
+
 showSlide(0);
 startAutoplay();
