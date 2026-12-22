@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/tema.js"></script>
   <script src="js/main.js" defer></script>
+  <script src="js/markalar.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -39,22 +40,32 @@
       <p>Bir marka seç, o markanın tüm modelleri canlı olarak NHTSA vPIC API'sinden gelsin.</p>
     </section>
 
-    <section class="brand-select" aria-label="Marka seçimi">
-      <label for="brand-select">Marka</label>
-      <select id="brand-select">
-        <option value="">Marka seçiniz</option>
-        <option value="toyota">Toyota</option>
-        <option value="honda">Honda</option>
-        <option value="ford">Ford</option>
-        <option value="volkswagen">Volkswagen</option>
-        <option value="bmw">BMW</option>
-        <option value="mercedes-benz">Mercedes-Benz</option>
-        <option value="hyundai">Hyundai</option>
-        <option value="renault">Renault</option>
-      </select>
+    <section class="brand-tools" aria-label="Marka seçimi ve arama">
+      <div>
+        <label for="brand-select">Marka</label>
+        <select id="brand-select">
+          <option value="">Marka seçiniz</option>
+          <option value="bmw">BMW</option>
+          <option value="fiat">Fiat</option>
+          <option value="ford">Ford</option>
+          <option value="honda">Honda</option>
+          <option value="hyundai">Hyundai</option>
+          <option value="kia">Kia</option>
+          <option value="mercedes-benz">Mercedes-Benz</option>
+          <option value="nissan">Nissan</option>
+          <option value="renault">Renault</option>
+          <option value="toyota">Toyota</option>
+          <option value="volkswagen">Volkswagen</option>
+        </select>
+      </div>
+      <div>
+        <label for="model-search">Model ara</label>
+        <input type="search" id="model-search" placeholder="Önce marka seç, sonra model adı yaz" disabled>
+      </div>
     </section>
 
     <p id="api-status" class="status" aria-live="polite"></p>
+    <a id="catalog-link" class="catalog-link" href="katalog.html" hidden>Katalogda aç</a>
 
     <section id="model-list" class="model-grid" aria-label="Model listesi">
       <!-- Modeller JavaScript ile API'den oluşturulacak -->
