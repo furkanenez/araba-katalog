@@ -107,14 +107,14 @@ Bu projede yapay zekâ araçlarından yararlanıldı:
 | Claude (Anthropic) | HTML, CSS ve JavaScript dosyaları | Kod ve tasarım, istek ve geri bildirimlerim doğrultusunda Claude ile birlikte adım adım yazıldı; sonuçları tarayıcıda deneyip onayladım |
 | Claude (Anthropic) | `data.json` | Araç kayıtları ve yaklaşık teknik değerler oluşturuldu |
 | Claude (Anthropic) | `README.md` ve ekran görüntüleri | Metin hazırlandı, sayfa görüntüleri alındı |
-| Yapay zekâ görsel üretim aracı | `img/hero-*.webp` | Üç slaytın araç görselleri üretildi; yazıların temizlenmesi ve büyütme işlemi Claude ile yapıldı |
+| Gemini (Google) | `img/hero-*.webp` | Üç slaytın araç görselleri üretildi; yazıların temizlenmesi ve büyütme işlemi Claude ile yapıldı |
 
 Hazır şablon, eğitim videosu veya başka birinin projesi kullanılmadı.
 
 ## Diğer kaynaklar
 
 - **Yazı tipi:** Archivo, Google Fonts
-- **Marka logoları:** https://github.com/filippofilip95/car-logos-dataset (ayrıntı: `img/logos/README.txt`). Logolar ve marka adları ilgili firmaların tescilli markasıdır, yalnızca markayı tanıtmak için kullanılmıştır.
+- **Marka logoları:** Car Logos Dataset, https://filippofilip95.github.io/car-logos-dataset-web/#/logos (depo: https://github.com/filippofilip95/car-logos-dataset, ayrıntı: `img/logos/README.txt`). Logolar ve marka adları ilgili firmaların tescilli markasıdır, yalnızca markayı tanıtmak için kullanılmıştır.
 
 ## Yerelde çalıştırma
 
