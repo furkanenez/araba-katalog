@@ -7,7 +7,7 @@ CEN303 Web Mobil Programlama final projesi. Yalnızca HTML, CSS ve JavaScript il
 
 ## Sitenin amacı
 
-Araç bakan birinin seçenekleri adım adım daraltıp iki aracı yan yana kıyaslayabildiği bir katalog. 17 marka, 67 seri ve 2016-2026 arası 2029 araç kaydı içerir.
+Araç bakan birinin seçenekleri adım adım daraltıp iki aracı yan yana kıyaslayabildiği bir katalog. 22 marka, 124 seri ve 2016-2026 arası 3466 araç kaydı içerir.
 
 ## Sayfalar
 
@@ -16,7 +16,7 @@ Araç bakan birinin seçenekleri adım adım daraltıp iki aracı yan yana kıya
 | Ana Sayfa | `index.html` | Üç slaytlı giriş, popüler modeller, siteye kısa bakış |
 | Katalog | `katalog.html` | Marka, seri, kasa, motor, paket ve yıl seçerek daraltma; arama; favoriler |
 | Karşılaştır | `karsilastir.html` | İki aracın teknik özelliklerini tabloda kıyaslar, önde olan değeri vurgular |
-| Marka Keşfet | `markalar.html` | Seçilen markanın modellerini canlı API'den listeler, içinde arama yapar |
+| Marka Keşfet | `markalar.html` | Markanın katalogdaki serilerini `data.json`'dan, ABD'deki diğer modellerini canlı API'den gösterir; içinde arama yapar |
 | İletişim | `iletisim.html` | JavaScript ile doğrulanan iletişim formu, yarım kalan mesajı hatırlar |
 
 Bütün sayfalarda koyu ve açık tema vardır, seçim tarayıcıda saklanır.
@@ -42,18 +42,18 @@ Bütün sayfalarda koyu ve açık tema vardır, seçim tarayıcıda saklanır.
 | CSS değişkenleri (`:root`) | `css/style.css`, 11. satır |
 | Flexbox | `css/style.css`, 129. satır (menü) |
 | CSS Grid | `css/style.css`, 689. satır (araç satırı), 578. satır (katalog düzeni) |
-| En az iki kırılma noktası | `css/style.css`: tablet 768px 979. satır, masaüstü 1024px 1105. satır |
+| En az iki kırılma noktası | `css/style.css`: tablet 768px 1002. satır, masaüstü 1024px 1128. satır |
 | Mobilde açılıp kapanan menü | `css/style.css`, 178. satır; `js/main.js`, 10. satır |
-| Geçiş ve animasyon | `css/style.css`: `transition` 1243. satır, `@keyframes` 1333. satır |
-| `:hover` ve `:focus` | `css/style.css`: 1263. ve 1313. satır |
+| Geçiş ve animasyon | `css/style.css`: `transition` 1267. satır, `@keyframes` 1358. satır |
+| `:hover` ve `:focus` | `css/style.css`: 1287. ve 1338. satır |
 
 ### JavaScript: DOM ve olaylar
 
 | Gereksinim | Nerede |
 |---|---|
 | Harici dosyalar, satır içi olay yok | `js/` klasöründeki 7 dosya |
-| En az 3 farklı olay | `click` `js/katalog.js`, 394. satır; `input` `js/katalog.js`, 437. satır; `submit` `js/iletisim.js`, 98. satır; `change` `js/markalar.js`, 191. satır; `keydown` `js/main.js`, 25. satır |
-| JSON verisinden `createElement` | `js/katalog.js`, 316. satır; `js/markalar.js`, 107. satır |
+| En az 3 farklı olay | `click` `js/katalog.js`, 394. satır; `input` `js/katalog.js`, 437. satır; `submit` `js/iletisim.js`, 98. satır; `change` `js/markalar.js`, 233. satır; `keydown` `js/main.js`, 25. satır |
+| JSON verisinden `createElement` | `js/katalog.js`, 316. satır; `js/markalar.js`, 131. satır |
 | Arama ve filtreleme | `js/katalog.js`, 349. satır; adım adım seçim: 150. satır |
 | `classList` ile görünüm değiştirme | karanlık mod: `js/main.js`, 51. satır; menü: 11. satır |
 
@@ -61,8 +61,8 @@ Bütün sayfalarda koyu ve açık tema vardır, seçim tarayıcıda saklanır.
 
 | Gereksinim | Nerede |
 |---|---|
-| `fetch` ve `async/await` | `data.json`: `js/katalog.js`, 468. satır; API: `js/markalar.js`, 47. satır |
-| Yükleniyor ve hata durumları | `js/katalog.js`: 120. ve 134. satır; `js/markalar.js`: 30. ve 40. satır |
+| `fetch` ve `async/await` | `data.json`: `js/katalog.js`, 468. satır; API: `js/markalar.js`, 92. satır |
+| Yükleniyor ve hata durumları | `js/katalog.js`: 120. ve 134. satır; `js/markalar.js`: 35. ve 50. satır |
 | `localStorage` | favoriler: `js/katalog.js`, 54. satır; tema: `js/main.js`, 40. satır; son karşılaştırma: `js/karsilastir.js`, 317. satır; form taslağı: `js/iletisim.js`, 59. satır |
 
 ### JavaScript: form
@@ -78,7 +78,7 @@ Bütün sayfalarda koyu ve açık tema vardır, seçim tarayıcıda saklanır.
 | Gereksinim | Nerede |
 |---|---|
 | Kullanıcı girdisi `textContent` ile yazılır, `innerHTML` hiç kullanılmaz | örnek: `js/iletisim.js`, 114. satır |
-| API anahtarı yok | Kullanılan API anahtarsızdır: `js/markalar.js`, 8. satır |
+| API anahtarı yok | Kullanılan API anahtarsızdır: `js/markalar.js`, 9. satır |
 
 ### Kod yönetimi
 
@@ -95,8 +95,8 @@ araba-katalog/
 
 ## Kullanılan veri kaynakları
 
-- **NHTSA vPIC API** (https://vpic.nhtsa.dot.gov/api/): Marka Keşfet sayfasında kullanılır. Ücretsizdir ve anahtar istemez. Kullanılan adres: `GetModelsForMakeYear/make/{marka}/vehicletype/{tür}?format=json`. Liste ABD'de kayıtlı modellerden oluşur. Servise ulaşılamazsa aynı markanın `data.json` içindeki serileri gösterilir.
-- **data.json:** Katalog ve Karşılaştır sayfalarının verisi. **Değerler temsilidir, resmi veri değildir;** yapay zekâ yardımıyla yaklaşık olarak derlenmiştir.
+- **NHTSA vPIC API** (https://vpic.nhtsa.dot.gov/api/): Marka Keşfet sayfasında kullanılır. Ücretsizdir ve anahtar istemez. Kullanılan adres: `GetModelsForMakeYear/make/{marka}/vehicletype/{tür}?format=json`. ABD'de kayıtlı model adlarını verir, motor ve güç gibi teknik değerleri vermez; bu yüzden bu modeller katalogda yer almaz. Servise ulaşılamazsa hata mesajı çıkar, katalogdaki seriler görünmeye devam eder.
+- **data.json:** Katalog, Karşılaştır ve Marka Keşfet sayfalarının verisi. Türkiye'de yaygın modellere öncelik verildi. **Değerler temsilidir, resmi veri değildir;** yapay zekâ yardımıyla yaklaşık olarak derlenmiştir.
 
 ## Yapay zekâ kullanımı beyanı
 
