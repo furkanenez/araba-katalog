@@ -29,7 +29,7 @@ Bütün sayfalarda koyu ve açık tema vardır, seçim tarayıcıda saklanır.
 |---|---|
 | En az 3 sayfa | `index.html`, `katalog.html`, `karsilastir.html`, `markalar.html`, `iletisim.html` |
 | Ortak gezinme menüsü | 5 sayfada aynı, örnek: `index.html`, 21. satır |
-| Anlamsal etiketler | `index.html`: `header` 18, `nav` 21, `main` 37, `section` 38, `article` 39, `footer` 166. satır |
+| Anlamsal etiketler | `index.html`: `header` 18, `nav` 21, `main` 37, `section` 38, `article` 39, `footer` 169. satır |
 | Meta viewport | 5 sayfada, örnek: `index.html`, 5. satır |
 | Formda doğrulama nitelikleri | `iletisim.html`: `required` ve `minlength` 47, `type="email"` 53. satır |
 | Anlamlı alt metinleri | `index.html`, 42. satır; JS ile eklenen logolar: `js/katalog.js`, 100. satır |
@@ -41,11 +41,11 @@ Bütün sayfalarda koyu ve açık tema vardır, seçim tarayıcıda saklanır.
 | Tek harici stil dosyası | `css/style.css` |
 | CSS değişkenleri (`:root`) | `css/style.css`, 11. satır |
 | Flexbox | `css/style.css`, 129. satır (menü) |
-| CSS Grid | `css/style.css`, 689. satır (araç satırı), 578. satır (katalog düzeni) |
-| En az iki kırılma noktası | `css/style.css`: tablet 768px 1002. satır, masaüstü 1024px 1128. satır |
+| CSS Grid | `css/style.css`, 692. satır (araç satırı), 581. satır (katalog düzeni) |
+| En az iki kırılma noktası | `css/style.css`: tablet 768px 1005. satır, masaüstü 1024px 1131. satır |
 | Mobilde açılıp kapanan menü | `css/style.css`, 178. satır; `js/main.js`, 10. satır |
-| Geçiş ve animasyon | `css/style.css`: `transition` 1267. satır, `@keyframes` 1358. satır |
-| `:hover` ve `:focus` | `css/style.css`: 1287. ve 1338. satır |
+| Geçiş ve animasyon | `css/style.css`: `transition` 1270. satır, `@keyframes` 1361. satır |
+| `:hover` ve `:focus` | `css/style.css`: 1290. ve 1341. satır |
 
 ### JavaScript: DOM ve olaylar
 
@@ -114,7 +114,7 @@ Hazır şablon, eğitim videosu veya başka birinin projesi kullanılmadı.
 ## Diğer kaynaklar
 
 - **Yazı tipi:** Archivo, Google Fonts
-- **Marka logoları:** Car Logos Dataset, https://filippofilip95.github.io/car-logos-dataset-web/#/logos (depo: https://github.com/filippofilip95/car-logos-dataset, ayrıntı: `img/logos/README.txt`). Logolar ve marka adları ilgili firmaların tescilli markasıdır, yalnızca markayı tanıtmak için kullanılmıştır.
+- **Marka logoları:** Car Logos Dataset, https://filippofilip95.github.io/car-logos-dataset-web/#/logos (depo: https://github.com/filippofilip95/car-logos-dataset, ayrıntı: `img/logos/README.txt`). Togg logosu bu sette olmadığı için şu haberdeki görselden eklendi: https://egirisim.com/2021/12/18/yerli-mobilite-markasi-togg-yeni-logosunu-duyurdu/ . Logolar ve marka adları ilgili firmaların tescilli markasıdır, yalnızca markayı tanıtmak için kullanılmıştır.
 
 ## Yerelde çalıştırma
 
