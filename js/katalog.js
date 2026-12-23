@@ -1,5 +1,5 @@
 // =========================================================
-// Araba Katalog - Katalog sayfası (katalog.html)
+// fecspec - Katalog sayfası (katalog.html)
 // Burada: data.json'dan veri çekme, adım adım seçim
 // (Marka -> Seri -> Kasa -> Motor -> Paket -> Yıl), arama
 // ve araç kartlarını dinamik oluşturma

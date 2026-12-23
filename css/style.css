@@ -1,5 +1,5 @@
 /* =========================================================
-   Araba Katalog - Ana stil dosyası
+   fecspec - Ana stil dosyası
    CEN303 Web Mobil Programlama Final Projesi
    Tasarım fikri: gece tanıtımı. Siyah ve titanyum gri zemin,
    tek kırmızı vurgu, girişte ışıkları yanan araçlar.
@@ -142,12 +142,24 @@ ol {
 }
 
 .logo {
+  flex: 0 1 158px;               /* dar telefonda menüye yer açmak için küçülür */
   margin-right: auto;
-  font-size: 1.02rem;
-  font-stretch: 125%;
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
+}
+
+/* Logonun iki sürümü var: beyaz yazılı olan koyu zeminde,
+   siyah yazılı olan açık zeminde görünür */
+.logo-image {
+  width: 100%;
+  height: auto;
+}
+
+.logo-for-dark,
+.dark .logo-for-light {
+  display: none;
+}
+
+.dark .logo-for-dark {
+  display: block;
 }
 
 .menu-toggle,
@@ -208,10 +220,9 @@ ol {
   margin: 0 auto;
 }
 
-.footer-name {
-  color: var(--color-text);
-  font-stretch: 125%;
-  font-weight: 600;
+.footer-brand .logo-image {
+  width: 150px;
+  margin-bottom: 0.5rem;
 }
 
 /* ---------- 5. ORTAK BİLEŞENLER ---------- */
@@ -335,8 +346,8 @@ label {
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 1.25rem;
-  /* alttaki boşluk ok satırına ayrılır */
-  padding: 0 max(var(--page-padding), calc((100% - var(--max-width)) / 2)) 7rem;
+  /* üstteki boşluk araca, alttaki ok satırına ayrılır */
+  padding: 40vw max(var(--page-padding), calc((100% - var(--max-width)) / 2)) 7rem;
   opacity: 0;
   visibility: hidden;
 }
@@ -350,11 +361,13 @@ label {
   position: relative;            /* yazılar görselin üstünde kalsın */
 }
 
-/* Görsel ortalanır ve altta yumuşakça zemine karışır */
+/* Görsel ortalanır ve altta yumuşakça zemine karışır. Telefonda araç
+   ekranı doldurur, yazı lambaların altından başlar */
 .slide-image {
   position: absolute;
   top: 0;
   left: 50%;
+  width: 160vw;
   max-width: none;
   height: auto;
   transform: translateX(-50%);
@@ -362,27 +375,10 @@ label {
   mask-image: linear-gradient(#000000 60%, transparent);
 }
 
-/* Arkadan görünen araç: telefonda araç ekranı doldurur, yazı
-   lambaların altından başlar */
-.slide-rear {
-  padding-top: 40vw;
-}
-
-.slide-rear .slide-image {
-  width: 160vw;
-}
-
-/* İki araç: telefonda diğer slaytlar gibi araçlar üstte, yazılar
-   altta; başlık, açıklama ve buton ortadadır */
+/* İkinci slaytta başlık, açıklama ve buton satırın ortasındadır */
 .slide-centered {
   justify-items: center;
-  padding-top: 40vw;
   text-align: center;
-}
-
-.slide-centered .slide-image {
-  top: -5vw;                     /* araçların üstündeki boşluğu azaltır */
-  width: 116vw;
 }
 
 .slide h1,
@@ -1048,7 +1044,7 @@ label {
   }
 
   /* Slayt: başlık solda, açıklama ve buton sağda */
-  .slide-rear {
+  .slide-split {
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
     column-gap: 3rem;
   }
@@ -1135,7 +1131,7 @@ label {
   }
 
   .logo {
-    font-size: 1.2rem;
+    flex-basis: 190px;
   }
 
   .nav-links {
@@ -1157,6 +1153,14 @@ label {
     background: linear-gradient(rgba(12, 13, 15, 0.8), rgba(12, 13, 15, 0)) border-box;
   }
 
+  .header-overlay:not(.is-scrolled) .logo-for-dark {
+    display: block;
+  }
+
+  .header-overlay:not(.is-scrolled) .logo-for-light {
+    display: none;
+  }
+
   .hero-slider {
     margin-top: calc(-1 * var(--header-height));
   }
@@ -1168,9 +1172,7 @@ label {
     padding-top: var(--header-height);
   }
 
-  .slide-image,
-  .slide-rear .slide-image,
-  .slide-centered .slide-image {
+  .slide-image {
     top: 0;
     bottom: 0;
     width: 100%;
@@ -1181,21 +1183,12 @@ label {
     mask-image: linear-gradient(#000000 72%, transparent);
   }
 
-  /* İki araç kenarlardan kesilmesin diye görsel biraz alçak tutulur */
-  .slide-centered .slide-image {
-    top: auto;
-    height: 90%;
-    object-position: 50% 75%;
-    -webkit-mask-image: linear-gradient(transparent, #000000 22%, #000000 75%, transparent);
-    mask-image: linear-gradient(transparent, #000000 22%, #000000 75%, transparent);
+  /* Ortadaki açıklama tek satıra sığsın, araç daha çok görünsün */
+  .slide-centered .slide-text p {
+    max-width: none;
   }
 
-  .slide-centered {
-    align-content: start;
-    padding-top: calc(var(--header-height) + 1.75rem);
-  }
-
-  .slide-rear {
+  .slide-split {
     grid-template-columns: minmax(0, 1fr) 400px;
     column-gap: 4rem;
   }

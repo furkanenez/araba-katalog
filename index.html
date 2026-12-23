@@ -4,8 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark light">
-  <meta name="description" content="Araba kataloğu, karşılaştırma ve marka keşif sitesi">
-  <title>Araba Katalog | Ana Sayfa</title>
+  <meta name="description" content="fecspec: araba kataloğu, karşılaştırma ve marka keşif sitesi">
+  <title>fecspec | Ana Sayfa</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/favicon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&amp;display=swap">
@@ -16,7 +18,11 @@
 </head>
 <body>
   <header class="site-header header-overlay" id="site-header">
-    <a href="index.html" class="logo" aria-label="Araba Katalog ana sayfa">Araba Katalog</a>
+    <a href="index.html" class="logo">
+      <!-- Zemine uygun olanı CSS gösterir -->
+      <img class="logo-image logo-for-dark" src="img/logo-koyu-zemin.svg" width="1268" height="232" alt="fecspec ana sayfa">
+      <img class="logo-image logo-for-light" src="img/logo-acik-zemin.svg" width="1268" height="232" alt="fecspec ana sayfa">
+    </a>
 
     <nav class="main-nav" aria-label="Ana menü">
       <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links">
@@ -36,10 +42,10 @@
 
   <main class="home">
     <section class="hero-slider" id="hero-slider" aria-roledescription="carousel" aria-label="Öne çıkanlar">
-      <article class="slide slide-rear is-active" aria-roledescription="slide" aria-label="1 / 3">
-        <img class="slide-image" src="img/hero-megane.webp"
-             srcset="img/hero-megane-kucuk.webp 1300w, img/hero-megane.webp 2600w" sizes="(min-width: 1024px) max(100vw, 1900px), 160vw"
-             width="2600" height="916" alt="Karanlıkta stop lambaları yanan kırmızı Renault Megane, arkadan görünüm">
+      <article class="slide slide-split is-active" aria-roledescription="slide" aria-label="1 / 3">
+        <img class="slide-image" src="img/hero-stop-lambasi.webp"
+             srcset="img/hero-stop-lambasi-kucuk.webp 1300w, img/hero-stop-lambasi.webp 2600w" sizes="(min-width: 1024px) max(100vw, 1900px), 160vw"
+             width="2600" height="916" alt="Karanlıkta stop lambaları yanan kırmızı sedan, arkadan görünüm">
         <h1>Işıklar açık, seçim senin</h1>
         <div class="slide-text">
           <p>22 marka, 124 seri ve 3.400'den fazla paket. Marka, seri, kasa ve motor seç, aradığın araç önüne gelsin.</p>
@@ -48,9 +54,9 @@
       </article>
 
       <article class="slide slide-centered" aria-roledescription="slide" aria-label="2 / 3">
-        <img class="slide-image" src="img/hero-karsilastir.webp"
-             srcset="img/hero-karsilastir-kucuk.webp 1300w, img/hero-karsilastir.webp 2600w" sizes="(min-width: 1024px) max(100vw, 1540px), 116vw"
-             width="2600" height="1134" alt="Farları yanan siyah Renault Megane ve Togg T10F, sisli bir stüdyoda karşı karşıya">
+        <img class="slide-image" src="img/hero-iki-arac.webp"
+             srcset="img/hero-iki-arac-kucuk.webp 1300w, img/hero-iki-arac.webp 2600w" sizes="(min-width: 1024px) max(100vw, 1900px), 160vw"
+             width="2600" height="911" alt="Sol yarısı bir sedan, sağ yarısı başka bir sedan olan kırmızı aracın yanan stop lambaları">
         <h2>İki aracı yan yana koy</h2>
         <div class="slide-text">
           <p>Güç, tüketim ve vites tek tabloda. Hangi aracın önde olduğunu bir bakışta gör.</p>
@@ -58,10 +64,10 @@
         </div>
       </article>
 
-      <article class="slide slide-rear slide-mirrored" aria-roledescription="slide" aria-label="3 / 3">
-        <img class="slide-image" src="img/hero-togg.webp"
-             srcset="img/hero-togg-kucuk.webp 1300w, img/hero-togg.webp 2600w" sizes="(min-width: 1024px) max(100vw, 1900px), 160vw"
-             width="2600" height="913" alt="Boydan boya uzanan stop lambası yanan kırmızı Togg T10F, arkadan görünüm">
+      <article class="slide slide-split slide-mirrored" aria-roledescription="slide" aria-label="3 / 3">
+        <img class="slide-image" src="img/hero-elektrikli.webp"
+             srcset="img/hero-elektrikli-kucuk.webp 1300w, img/hero-elektrikli.webp 2600w" sizes="(min-width: 1024px) max(100vw, 1900px), 160vw"
+             width="2600" height="913" alt="Boydan boya uzanan stop lambası yanan kırmızı elektrikli sedan, arkadan görünüm">
         <h2>Elektrikliye geçiş</h2>
         <div class="slide-text">
           <p>Togg T10X ve T10F'nin menzil paketlerini ve güç seçeneklerini incele.</p>
@@ -168,7 +174,11 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p class="footer-name">Araba Katalog</p>
+      <div class="footer-brand">
+        <img class="logo-image logo-for-dark" src="img/logo-koyu-zemin.svg" width="1268" height="232" alt="fecspec logosu">
+        <img class="logo-image logo-for-light" src="img/logo-acik-zemin.svg" width="1268" height="232" alt="fecspec logosu">
+        <p>Otomobil karşılaştırma platformu</p>
+      </div>
       <p>Teknik değerler temsilidir, resmi veri değildir.</p>
       <p>&copy; 2026 CEN303 Web Mobil Programlama Final Projesi</p>
     </div>

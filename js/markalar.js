@@ -1,5 +1,5 @@
 // =========================================================
-// Araba Katalog - Marka Keşfet (markalar.html)
+// fecspec - Marka Keşfet (markalar.html)
 // Bir marka seçilince iki bölüm gösterilir:
 // 1) Katalogdaki seriler: data.json'dan, tıklayınca katalog açılır
 // 2) ABD'deki diğer modeller: NHTSA vPIC API'sinden canlı gelir

@@ -1,5 +1,5 @@
 // =========================================================
-// Araba Katalog - Karşılaştır sayfası (karsilastir.html)
+// fecspec - Karşılaştır sayfası (karsilastir.html)
 // İki araç kademeli seçimle belirlenir:
 // Marka -> Seri -> Kasa -> Motor -> Paket -> Yıl
 // =========================================================

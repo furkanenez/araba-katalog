@@ -1,5 +1,5 @@
 // =========================================================
-// Araba Katalog - İletişim formu (iletisim.html)
+// fecspec - İletişim formu (iletisim.html)
 // Burada: gönderimde doğrulama, hatanın alanın altında
 // gösterilmesi, başarı mesajı ve form taslağının saklanması
 // =========================================================

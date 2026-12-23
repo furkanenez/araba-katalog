@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark light">
   <meta name="description" content="Araba kataloğu, karşılaştırma ve marka keşif sitesi">
-  <title>Araba Katalog | Katalog</title>
+  <title>fecspec | Katalog</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/favicon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&amp;display=swap">
@@ -16,7 +18,11 @@
 </head>
 <body>
   <header class="site-header">
-    <a href="index.html" class="logo" aria-label="Araba Katalog ana sayfa">Araba Katalog</a>
+    <a href="index.html" class="logo">
+      <!-- Zemine uygun olanı CSS gösterir -->
+      <img class="logo-image logo-for-dark" src="img/logo-koyu-zemin.svg" width="1268" height="232" alt="fecspec ana sayfa">
+      <img class="logo-image logo-for-light" src="img/logo-acik-zemin.svg" width="1268" height="232" alt="fecspec ana sayfa">
+    </a>
 
     <nav class="main-nav" aria-label="Ana menü">
       <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links">
@@ -73,7 +79,11 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p class="footer-name">Araba Katalog</p>
+      <div class="footer-brand">
+        <img class="logo-image logo-for-dark" src="img/logo-koyu-zemin.svg" width="1268" height="232" alt="fecspec logosu">
+        <img class="logo-image logo-for-light" src="img/logo-acik-zemin.svg" width="1268" height="232" alt="fecspec logosu">
+        <p>Otomobil karşılaştırma platformu</p>
+      </div>
       <p>Teknik değerler temsilidir, resmi veri değildir.</p>
       <p>&copy; 2026 CEN303 Web Mobil Programlama Final Projesi</p>
     </div>

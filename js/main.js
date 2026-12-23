@@ -1,5 +1,5 @@
 // =========================================================
-// Araba Katalog - Ortak JavaScript (tüm sayfalarda çalışır)
+// fecspec - Ortak JavaScript (tüm sayfalarda çalışır)
 // Burada: mobil açılır menü ve karanlık mod
 // =========================================================
 

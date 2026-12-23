@@ -1,5 +1,5 @@
 // =========================================================
-// Araba Katalog - Ana sayfa slayt gösterisi (index.html)
+// fecspec - Ana sayfa slayt gösterisi (index.html)
 // Kütüphane kullanılmadan: oklar, ışık çubukları, klavye ve
 // otomatik geçiş. Görünüm classList ile değiştirilir.
 // =========================================================

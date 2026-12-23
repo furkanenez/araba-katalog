@@ -1,5 +1,5 @@
 // =========================================================
-// Araba Katalog - Tema başlangıcı (tüm sayfalarda, ilk çalışan dosya)
+// fecspec - Tema başlangıcı (tüm sayfalarda, ilk çalışan dosya)
 // "defer" olmadan yüklenir: tema, sayfa çizilmeden önce belli olur,
 // böylece sayfa açılırken yanlış renk bir an bile görünmez.
 // =========================================================
