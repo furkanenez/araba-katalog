@@ -108,7 +108,8 @@ Bu projede yapay zekâ araçlarından yararlanıldı. Kodun büyük bölümü Cl
 | Claude (Anthropic) | `data.json` | Araç kayıtları ve yaklaşık teknik değerler oluşturuldu |
 | Claude (Anthropic) | `README.md` ve ekran görüntüleri | Metin hazırlandı, sayfa görüntüleri alındı |
 | Gemini (Google) | `img/hero-*.webp` | Üç slaytın araç görselleri üretildi; yazıların temizlenmesi ve büyütme işlemi Claude ile yapıldı |
-| Claude (Anthropic) | `img/logo-*.svg`, `img/favicon.svg` | Verdiğim fecspec logo görseli vektöre (SVG) çevrildi |
+| Gemini (Google) | fecspec logosu | Logo görseli isteğim doğrultusunda üretildi |
+| Claude (Anthropic) | `img/logo-*.svg`, `img/favicon*` | Gemini ile üretilen logo vektöre (SVG) çevrildi ve sekme simgesi hazırlandı |
 
 Hazır şablon, eğitim videosu veya başka birinin projesi kullanılmadı.
 
