@@ -29,10 +29,10 @@ Bütün sayfalarda koyu ve açık tema vardır, seçim tarayıcıda saklanır.
 |---|---|
 | En az 3 sayfa | `index.html`, `katalog.html`, `karsilastir.html`, `markalar.html`, `iletisim.html` |
 | Ortak gezinme menüsü | 5 sayfada aynı, örnek: `index.html`, 27. satır |
-| Anlamsal etiketler | `index.html`: `header` 20, `nav` 27, `main` 43, `section` 44, `article` 45, `footer` 175. satır |
+| Anlamsal etiketler | `index.html`: `header` 20, `nav` 27, `main` 43, `section` 44, `article` 45, `footer` 167. satır |
 | Meta viewport | 5 sayfada, örnek: `index.html`, 5. satır |
 | Formda doğrulama nitelikleri | `iletisim.html`: `required` ve `minlength` 53, `type="email"` 59. satır |
-| Anlamlı alt metinleri | `index.html`, 48. satır; JS ile eklenen logolar: `js/katalog.js`, 100. satır |
+| Anlamlı alt metinleri | `index.html`, 48. satır |
 
 ### CSS
 
@@ -41,29 +41,29 @@ Bütün sayfalarda koyu ve açık tema vardır, seçim tarayıcıda saklanır.
 | Tek harici stil dosyası | `css/style.css` |
 | CSS değişkenleri (`:root`) | `css/style.css`, 11. satır |
 | Flexbox | `css/style.css`, 129. satır (menü) |
-| CSS Grid | `css/style.css`, 688. satır (araç satırı), 577. satır (katalog düzeni) |
-| En az iki kırılma noktası | `css/style.css`: tablet 768px 1001. satır, masaüstü 1024px 1127. satır |
+| CSS Grid | `css/style.css`, 661. satır (araç satırı), 543. satır (katalog düzeni) |
+| En az iki kırılma noktası | `css/style.css`: tablet 768px 974. satır, masaüstü 1024px 1100. satır |
 | Mobilde açılıp kapanan menü | `css/style.css`, 190. satır; `js/main.js`, 10. satır |
-| Geçiş ve animasyon | `css/style.css`: `transition` 1263. satır, `@keyframes` 1354. satır |
-| `:hover` ve `:focus` | `css/style.css`: 1283. ve 1334. satır |
+| Geçiş ve animasyon | `css/style.css`: `transition` 1236. satır, `@keyframes` 1327. satır |
+| `:hover` ve `:focus` | `css/style.css`: 1256. ve 1307. satır |
 
 ### JavaScript: DOM ve olaylar
 
 | Gereksinim | Nerede |
 |---|---|
 | Harici dosyalar, satır içi olay yok | `js/` klasöründeki 7 dosya |
-| En az 3 farklı olay | `click` `js/katalog.js`, 394. satır; `input` `js/katalog.js`, 437. satır; `submit` `js/iletisim.js`, 98. satır; `change` `js/markalar.js`, 233. satır; `keydown` `js/main.js`, 25. satır |
-| JSON verisinden `createElement` | `js/katalog.js`, 316. satır; `js/markalar.js`, 131. satır |
-| Arama ve filtreleme | `js/katalog.js`, 349. satır; adım adım seçim: 150. satır |
+| En az 3 farklı olay | `click` `js/katalog.js`, 377. satır; `input` `js/katalog.js`, 420. satır; `submit` `js/iletisim.js`, 98. satır; `change` `js/markalar.js`, 233. satır; `keydown` `js/main.js`, 25. satır |
+| JSON verisinden `createElement` | `js/katalog.js`, 291. satır; `js/markalar.js`, 131. satır |
+| Arama ve filtreleme | `js/katalog.js`, 324. satır; adım adım seçim: 118. satır |
 | `classList` ile görünüm değiştirme | karanlık mod: `js/main.js`, 51. satır; menü: 11. satır |
 
 ### JavaScript: veri
 
 | Gereksinim | Nerede |
 |---|---|
-| `fetch` ve `async/await` | `data.json`: `js/katalog.js`, 468. satır; API: `js/markalar.js`, 92. satır |
-| Yükleniyor ve hata durumları | `js/katalog.js`: 120. ve 134. satır; `js/markalar.js`: 35. ve 50. satır |
-| `localStorage` | favoriler: `js/katalog.js`, 54. satır; tema: `js/main.js`, 40. satır; son karşılaştırma: `js/karsilastir.js`, 317. satır; form taslağı: `js/iletisim.js`, 59. satır |
+| `fetch` ve `async/await` | `data.json`: `js/katalog.js`, 451. satır; API: `js/markalar.js`, 92. satır |
+| Yükleniyor ve hata durumları | `js/katalog.js`: 88. ve 102. satır; `js/markalar.js`: 35. ve 50. satır |
+| `localStorage` | favoriler: `js/katalog.js`, 53. satır; tema: `js/main.js`, 40. satır; son karşılaştırma: `js/karsilastir.js`, 317. satır; form taslağı: `js/iletisim.js`, 59. satır |
 
 ### JavaScript: form
 
@@ -90,7 +90,7 @@ araba-katalog/
 ├── data.json          araç verileri
 ├── css/style.css      tek stil dosyası
 ├── js/                tema, main, slider, katalog, karsilastir, markalar, iletisim
-└── img/               fecspec logosu, slayt görselleri, logos/ (marka logoları), ekran/ (ekran görüntüleri)
+└── img/               fecspec logosu, slayt görselleri, ekran/ (ekran görüntüleri)
 ```
 
 ## Kullanılan veri kaynakları
@@ -115,7 +115,7 @@ Hazır şablon, eğitim videosu veya başka birinin projesi kullanılmadı.
 ## Diğer kaynaklar
 
 - **Yazı tipi:** Archivo, Google Fonts. Logodaki fecspec yazısı Inter Display harfleriyle çizildi (SIL Open Font License).
-- **Marka logoları:** Car Logos Dataset, https://filippofilip95.github.io/car-logos-dataset-web/#/logos (depo: https://github.com/filippofilip95/car-logos-dataset, ayrıntı: `img/logos/README.txt`). Togg logosu bu sette olmadığı için şu haberdeki görselden eklendi: https://egirisim.com/2021/12/18/yerli-mobilite-markasi-togg-yeni-logosunu-duyurdu/ . Logolar ve marka adları ilgili firmaların tescilli markasıdır, yalnızca markayı tanıtmak için kullanılmıştır.
+- **Marka ve model adları:** Yalnızca aracı tanıtmak için yazı olarak kullanılır, marka logosu kullanılmaz. Adlar ilgili firmaların tescilli markasıdır.
 
 ## Yerelde çalıştırma
 
