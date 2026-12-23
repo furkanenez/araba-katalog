@@ -29,9 +29,8 @@ const STEPS = [
   { key: "year", label: "Yıl", title: "Model yılı seç (seçmezsen tüm yıllar gösterilir)" },
 ];
 
-// Tüm araçlar, markalar ve kullanıcının yaptığı seçimler
+// Tüm araçlar ve kullanıcının yaptığı seçimler
 let allCars = [];
-let brands = [];
 
 // Çok sayıda kart sayfayı yavaşlatmasın diye bir seferde en fazla bu kadar kart çizilir
 const MAX_VISIBLE_CARDS = 24;
@@ -83,37 +82,6 @@ function updateFavoriteButton(button, car) {
   button.textContent = favorite ? "♥" : "♡";
   button.setAttribute("aria-pressed", String(favorite));
   button.setAttribute("aria-label", favorite ? carName + " favorilerden çıkar" : carName + " favorilere ekle");
-}
-
-// ---------- Marka rozeti / logosu ----------
-// Logo dosyası tanımlıysa logo, değilse kısaltmalı rozet (ör. "RE") gösterilir.
-// Logo yüklenemezse "error" olayı ile yerine rozet konur. İkisi de aynı boyuttadır.
-function createBrandBadge(brandName) {
-  const brand = brands.find(function (item) {
-    return item.name === brandName;
-  });
-
-  if (brand && brand.logo) {
-    const logo = document.createElement("img");
-    logo.className = "brand-badge brand-logo";
-    logo.src = brand.logo;
-    logo.alt = brandName + " logosu";
-    logo.addEventListener("error", function () {
-      logo.replaceWith(createLetterBadge(brandName, brand));
-    });
-    return logo;
-  }
-
-  return createLetterBadge(brandName, brand);
-}
-
-// Harf rozeti: logosu olmayan veya yüklenemeyen markalar için kısaltma (ör. Renault -> "RE")
-function createLetterBadge(brandName, brand) {
-  const badge = document.createElement("span");
-  badge.className = "brand-badge";
-  badge.setAttribute("aria-hidden", "true");
-  badge.textContent = brand ? brand.shortName : String(brandName).slice(0, 2).toUpperCase();
-  return badge;
 }
 
 // ---------- Durum mesajları (yükleniyor / hata) ----------
@@ -216,6 +184,7 @@ function goBackToStep(stepIndex) {
   });
   searchInput.value = "";
   renderAll();
+  showStepTitle();
 }
 
 // ---------- Adım seçenekleri (butonlar) ----------
@@ -226,6 +195,7 @@ function renderStepOptions(matchingCars) {
 
   stepTitle.textContent = (stepIndex + 1) + ". " + step.title;
   stepOptions.replaceChildren();
+  stepOptions.classList.toggle("is-list", step.key === "brand"); // markalar alt alta dizilir
 
   // Yıl adımında ekstra "Tüm yıllar" butonu
   if (step.key === "year") {
@@ -242,7 +212,7 @@ function renderStepOptions(matchingCars) {
     })
     .forEach(function (option) {
       const isActive = selections[step.key] === option.value;
-      stepOptions.appendChild(createOptionButton(option.value, option.count, option.value, isActive, step.key));
+      stepOptions.appendChild(createOptionButton(option.value, option.count, option.value, isActive));
     });
 }
 
@@ -257,7 +227,7 @@ function matchingCarsIgnoringYear() {
   return cars;
 }
 
-function createOptionButton(text, count, value, isActive, stepKey) {
+function createOptionButton(text, count, value, isActive) {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "option-btn";
@@ -269,16 +239,11 @@ function createOptionButton(text, count, value, isActive, stepKey) {
   const label = document.createElement("span");
   label.textContent = String(text);
 
-  const badge = document.createElement("span");
-  badge.className = "option-count";
-  badge.textContent = "(" + count + ")";
+  const countLabel = document.createElement("span");
+  countLabel.className = "option-count";
+  countLabel.textContent = "(" + count + ")";
 
-  // Marka adımında seçeneğin başına marka rozeti/logosu eklenir
-  if (stepKey === "brand") {
-    button.appendChild(createBrandBadge(text));
-  }
-
-  button.append(label, badge);
+  button.append(label, countLabel);
   return button;
 }
 
@@ -298,6 +263,16 @@ function selectOption(rawValue) {
 
   searchInput.value = "";
   renderAll();
+  showStepTitle();
+}
+
+// Uzun marka listesi kapanınca sayfa kayar; yeni adımın başlığı
+// menünün arkasında kaldıysa görünür yere getirilir
+function showStepTitle() {
+  const headerHeight = document.querySelector(".site-header").offsetHeight;
+  if (stepTitle.getBoundingClientRect().top < headerHeight) {
+    stepTitle.scrollIntoView();
+  }
 }
 
 // ---------- Araç kartları ----------
@@ -342,12 +317,20 @@ function createCarCard(car) {
     createSpec("Tüketim", car.consumption + " " + car.consumptionUnit)
   );
 
-  card.append(createBrandBadge(car.brand), heading, favButton, specs);
+  card.append(heading, favButton, specs);
   return card;
 }
 
 function renderCars(matchingCars) {
   const searchText = normalizeText(searchInput.value);
+
+  // Marka seçilmeden, arama yapılmadan ve favoriler açılmadan liste gösterilmez
+  if (selections.brand === undefined && searchText === "" && !showOnlyFavorites) {
+    carList.replaceChildren();
+    statusMessage.classList.remove("error");
+    statusMessage.textContent = "Araçları görmek için bir marka seç veya arama yap.";
+    return;
+  }
 
   // Arama kutusu kartları da süzer (marka, seri, kasa, motor, paket, yıl)
   const visibleCars = matchingCars.filter(function (car) {
@@ -474,7 +457,6 @@ async function loadCars() {
     }
     const data = await response.json();
     allCars = data.vehicles;
-    brands = data.brands;
     applyUrlSelections();
     renderAll();
   } catch (error) {

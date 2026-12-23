@@ -2,114 +2,70 @@
  "note": "Teknik değerler temsilidir/yaklaşıktır; resmi teknik veri değildir. Fiyat bilgisi içermez.",
  "brands": [
   {
-   "name": "Audi",
-   "shortName": "AU",
-   "logo": "img/logos/audi.png"
+   "name": "Audi"
   },
   {
-   "name": "BMW",
-   "shortName": "BMW",
-   "logo": "img/logos/bmw.png"
+   "name": "BMW"
   },
   {
-   "name": "BYD",
-   "shortName": "BYD",
-   "logo": "img/logos/byd.png"
+   "name": "BYD"
   },
   {
-   "name": "Chery",
-   "shortName": "CH",
-   "logo": "img/logos/chery.png"
+   "name": "Chery"
   },
   {
-   "name": "Citroën",
-   "shortName": "CI",
-   "logo": "img/logos/citroen.png"
+   "name": "Citroën"
   },
   {
-   "name": "Dacia",
-   "shortName": "DA",
-   "logo": "img/logos/dacia.png"
+   "name": "Dacia"
   },
   {
-   "name": "Fiat",
-   "shortName": "FI",
-   "logo": "img/logos/fiat.png"
+   "name": "Fiat"
   },
   {
-   "name": "Ford",
-   "shortName": "FO",
-   "logo": "img/logos/ford.png"
+   "name": "Ford"
   },
   {
-   "name": "Honda",
-   "shortName": "HO",
-   "logo": "img/logos/honda.png"
+   "name": "Honda"
   },
   {
-   "name": "Hyundai",
-   "shortName": "HY",
-   "logo": "img/logos/hyundai.png"
+   "name": "Hyundai"
   },
   {
-   "name": "Kia",
-   "shortName": "KIA",
-   "logo": "img/logos/kia.png"
+   "name": "Kia"
   },
   {
-   "name": "Mercedes-Benz",
-   "shortName": "MB",
-   "logo": "img/logos/mercedes-benz.png"
+   "name": "Mercedes-Benz"
   },
   {
-   "name": "Nissan",
-   "shortName": "NI",
-   "logo": "img/logos/nissan.png"
+   "name": "Nissan"
   },
   {
-   "name": "Opel",
-   "shortName": "OP",
-   "logo": "img/logos/opel.png"
+   "name": "Opel"
   },
   {
-   "name": "Peugeot",
-   "shortName": "PE",
-   "logo": "img/logos/peugeot.png"
+   "name": "Peugeot"
   },
   {
-   "name": "Renault",
-   "shortName": "RE",
-   "logo": "img/logos/renault.png"
+   "name": "Renault"
   },
   {
-   "name": "Seat",
-   "shortName": "SE",
-   "logo": "img/logos/seat.png"
+   "name": "Seat"
   },
   {
-   "name": "Skoda",
-   "shortName": "SK",
-   "logo": "img/logos/skoda.png"
+   "name": "Skoda"
   },
   {
-   "name": "Tesla",
-   "shortName": "TE",
-   "logo": "img/logos/tesla.png"
+   "name": "Tesla"
   },
   {
-   "name": "Togg",
-   "shortName": "TG",
-   "logo": "img/logos/togg.png"
+   "name": "Togg"
   },
   {
-   "name": "Toyota",
-   "shortName": "TY",
-   "logo": "img/logos/toyota.png"
+   "name": "Toyota"
   },
   {
-   "name": "Volkswagen",
-   "shortName": "VW",
-   "logo": "img/logos/volkswagen.png"
+   "name": "Volkswagen"
   }
  ],
  "vehicles": [

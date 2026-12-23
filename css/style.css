@@ -484,7 +484,7 @@ label {
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 0 1.4rem 1.5rem;
+  padding: 1.5rem 1.4rem;
   background-color: var(--color-surface);
   text-decoration: none;
 }
@@ -538,41 +538,7 @@ label {
   color: var(--color-text-muted);
 }
 
-/* ---------- 7. MARKA LOGOSU / ROZETİ ---------- */
-/* Rozet ve logo her yerde aynı ölçüde: 36x24 alan + iç boşluk */
-.brand-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  box-sizing: content-box;       /* iç boşluk logonun alanından yemesin */
-  width: 36px;
-  height: 24px;
-  padding: 4px;
-  /* zemin iki temada da beyaz: koyu logolar karanlık modda kaybolmasın */
-  background-color: #ffffff;
-  color: #17191b;
-  font-size: 0.85rem;
-  font-weight: 700;
-}
-
-.brand-logo {
-  object-fit: contain;           /* logo oranı bozulmadan kutuya sığar */
-}
-
-/* Ana sayfada logo, kutunun üst yarısını kaplayan açık bir alandadır */
-.range-item .brand-badge-lg {
-  align-self: stretch;
-  width: auto;
-  max-width: none;
-  height: 68px;
-  margin: 0 -1.4rem 1.4rem;
-  padding: 2.1rem 29%;           /* yatay logolar diğerlerinden büyük durmasın */
-  border-bottom: 1px solid var(--color-border);
-  font-size: 1.5rem;
-}
-
-/* ---------- 8. KATALOG ---------- */
+/* ---------- 7. KATALOG ---------- */
 /* Telefonda tek sütun; masaüstünde solda seçim yolu, sağda içerik */
 .catalog-layout {
   display: grid;
@@ -637,6 +603,7 @@ label {
 }
 
 .step h2 {
+  scroll-margin-top: calc(var(--header-height) + 1rem);  /* sabit menünün altında kalmasın */
   margin-bottom: 1rem;
   font-size: 1.45rem;
 }
@@ -662,8 +629,14 @@ label {
   cursor: pointer;
 }
 
-.option-btn .brand-badge {
-  margin-left: -0.5rem;
+/* Marka adımı: seçenekler alt alta, adet sağda */
+.step-options.is-list {
+  flex-direction: column;
+  gap: 2px;
+}
+
+.is-list .option-btn {
+  justify-content: space-between;
 }
 
 .option-btn.active {
@@ -684,10 +657,10 @@ label {
   gap: 4px;
 }
 
-/* Üst satır: logo, ad, favori. Alt satır: teknik özellikler */
+/* Üst satır: ad, favori. Alt satır: teknik özellikler */
 .car-card {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 1rem;
   padding: 1.25rem;
@@ -739,7 +712,7 @@ label {
   animation: heartBeat 0.3s ease;
 }
 
-/* ---------- 9. DURUM MESAJLARI (yükleniyor / hata) ---------- */
+/* ---------- 8. DURUM MESAJLARI (yükleniyor / hata) ---------- */
 .status {
   color: var(--color-text-muted);
 }
@@ -766,7 +739,7 @@ label {
   animation: spin 0.8s linear infinite;
 }
 
-/* ---------- 10. KARŞILAŞTIRMA ---------- */
+/* ---------- 9. KARŞILAŞTIRMA ---------- */
 /* İki araç: telefonda alt alta, tablette yan yana (Grid) */
 .compare-pickers {
   display: grid;
@@ -869,7 +842,7 @@ label {
   white-space: nowrap;
 }
 
-/* ---------- 11. MARKA KEŞFET ---------- */
+/* ---------- 10. MARKA KEŞFET ---------- */
 /* Marka kutusu ve arama: telefonda alt alta, tablette yan yana */
 .brand-tools {
   display: grid;
@@ -942,7 +915,7 @@ label {
   color: var(--color-text);
 }
 
-/* ---------- 12. İLETİŞİM FORMU ---------- */
+/* ---------- 11. İLETİŞİM FORMU ---------- */
 .contact {
   max-width: 820px;
 }
@@ -990,7 +963,7 @@ label {
 }
 
 /* =========================================================
-   13. MEDYA SORGULARI (Duyarlı tasarım)
+   12. MEDYA SORGULARI (Duyarlı tasarım)
    Kırılma noktaları:
    - 0 - 767px     : Telefon  (yukarıdaki varsayılan stiller)
    - 768px ve üstü : Tablet
@@ -1236,7 +1209,7 @@ label {
 }
 
 /* =========================================================
-   14. ETKİLEŞİM: :hover, :focus, transition ve animasyon
+   13. ETKİLEŞİM: :hover, :focus, transition ve animasyon
    ========================================================= */
 
 /* ---------- Geçişler (transition) ---------- */
